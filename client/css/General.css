@@ -3853,11 +3853,46 @@ dialog::backdrop {
   gap: 3px;
 }
 
-.calendar-dots i {
-  width: 5px;
-  height: 5px;
+.calendar-dots i,
+.calendar-priority-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
   border-radius: 50%;
   background: var(--red);
+}
+
+.calendar-priority-dot.is-high {
+  background: #dc2626;
+}
+
+.calendar-priority-dot.is-medium {
+  background: #f97316;
+}
+
+.calendar-priority-dot.is-low {
+  background: #facc15;
+  box-shadow: inset 0 0 0 1px rgb(161 98 7 / 32%);
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .calendar-agenda {
@@ -5022,8 +5057,8 @@ dialog::backdrop {
   }
 
   .calendar-dots i {
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
   }
 
   .stats-summary-card {

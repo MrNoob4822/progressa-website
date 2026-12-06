@@ -83,7 +83,9 @@
       button.setAttribute("role", "gridcell");
       button.innerHTML =
         `<strong>${date.getDate()}</strong>` +
-        (dayTasks.length ? `<span class="calendar-dots">${dayTasks.slice(0, 3).map(() => '<i></i>').join("")}</span>` : "");
+        (typeof renderCalendarPriorityDotsHtml === "function"
+          ? renderCalendarPriorityDotsHtml(dayTasks)
+          : (dayTasks.length ? `<span class="calendar-dots">${dayTasks.slice(0, 3).map(() => '<i></i>').join("")}</span>` : ""));
       button.addEventListener("click", () => {
         selectedDate = date;
         renderCalendar();

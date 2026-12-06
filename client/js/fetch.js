@@ -735,3 +735,25 @@ function renderStreakPetVisual(container, pet) {
 
   container.appendChild(scene);
 }
+
+function normalizeTaskPriority(priority) {
+  const value = String(priority || "medium").trim().toLowerCase();
+  if (value === "high" || value === "medium" || value === "low") return value;
+  return "medium";
+}
+
+function renderCalendarPriorityDotsHtml(dayTasks) {
+  if (!Array.isArray(dayTasks) || !dayTasks.length) return "";
+  const rank = { high: 0, medium: 1, low: 2 };
+  const sorted = [...dayTasks].sort(
+    (a, b) => rank[normalizeTaskPriority(a?.priority)] - rank[normalizeTaskPriority(b?.priority)]
+  );
+  return `<span class="calendar-dots">${sorted
+    .slice(0, 3)
+    .map((task) => {
+      const level = normalizeTaskPriority(task?.priority);
+      const label = `${level.charAt(0).toUpperCase()}${level.slice(1)} priority`;
+      return `<i class="calendar-priority-dot is-${level}" title="${label}"></i>`;
+    })
+    .join("")}</span>`;
+}
