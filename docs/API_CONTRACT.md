@@ -8,7 +8,7 @@
 > Authorization: Bearer <token>
 > ```
 > The token is received from `/api/auth/verify-code` and stored in `localStorage` as `progressa_token`.
-> Apply `db/migrations/20261129_user_preferences.sql` to existing databases before using Settings.
+> Apply `db/migrations/20261129_user_preferences.sql` before using Settings and `db/migrations/20261206_in_app_notifications.sql` before using the notification center on existing databases.
 
 ---
 
@@ -19,6 +19,7 @@
 4. [Journals](#4-journals)
 5. [Streak Pet](#5-streak-pet-kim)
 6. [AI Routes](#6-ai-routes)
+7. [Notifications](#7-notifications)
 
 ---
 
@@ -494,6 +495,35 @@ Both `/api/ai/chat-task` and `/api/ai/voice-task` require `Authorization: Bearer
 - When `taskId` is supplied, the endpoint verifies that the task belongs to the authenticated user and includes its details as context for the conversation. The AI Coach page requests drafts (`autoSave: false`) so users explicitly save any suggested task.
 - When a task request is too vague, the endpoint returns a clarifying response with `needsClarification: true` and does not create a task. A concise but specific request is enough; task creation does not require the user to fill out the task form.
 - **`POST /api/ai/voice-task`** accepts base64-encoded audio (`audioBase64` + `mimeType`, e.g. `audio/webm` from `MediaRecorder`), optionally creates the task + subtasks, and speaks back using Gemini TTS (`audioBase64` + `audioMimeType: "audio/wav"` when `voiceReply` is `true`, default). Play on the frontend via `new Audio("data:" + audioMimeType + ";base64," + audioBase64).play()`.
+
+---
+
+## 7. Notifications
+
+### `GET /api/notifications` 🔒
+Return all task reminder and daily summary notifications for the signed-in user, newest first.
+
+**Response `200`:**
+```json
+{
+  "notifications": [
+    {
+      "id": "42",
+      "title": "Task reminder",
+      "body": "Review biology — 10 minutes before it is due.",
+      "url": "tasks.html#task-12",
+      "createdAt": "2026-12-06T08:00:00.000Z",
+      "readAt": null
+    }
+  ]
+}
+```
+
+### `PATCH /api/notifications/:id/read` 🔒
+Mark one of the signed-in user's notifications as read.
+
+**Response `200`:** `{ "notification": { "id": "42", "readAt": "2026-12-06T08:05:00.000Z" } }`
+**Errors:** `400` invalid notification id · `404` notification not found
 
 ---
 

@@ -179,11 +179,229 @@
     });
   }
 
+  function createNotificationCenter(container, profileMenu) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "notification-center";
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "notification-toggle";
+    toggle.setAttribute("aria-haspopup", "dialog");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Notifications");
+    toggle.title = "Notifications";
+    toggle.innerHTML = `
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+        <path d="M10 21h4"></path>
+      </svg>
+      <span class="notification-count" hidden></span>
+    `;
+    const count = toggle.querySelector(".notification-count");
+
+    const preview = document.createElement("section");
+    preview.className = "notifications-preview";
+    preview.id = "notifications-preview";
+    preview.setAttribute("role", "dialog");
+    preview.setAttribute("aria-labelledby", "notifications-preview-title");
+    preview.hidden = true;
+    preview.innerHTML = `
+      <header class="notifications-panel-header">
+        <h2 id="notifications-preview-title">Recent notifications</h2>
+        <button class="notifications-maximize" type="button" aria-label="Maximize notifications" title="Maximize notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 3H3v5M16 3h5v5M3 16v5h5m8 0h5v-5"></path>
+          </svg>
+          <span>Maximize</span>
+        </button>
+      </header>
+      <p class="notifications-status" role="status" aria-live="polite"></p>
+      <ul class="notifications-list notifications-preview-list"></ul>
+      <p class="notifications-preview-note"></p>
+    `;
+
+    const dialog = document.createElement("dialog");
+    dialog.className = "notifications-dialog";
+    dialog.setAttribute("aria-labelledby", "notifications-dialog-title");
+    dialog.innerHTML = `
+      <div class="notifications-dialog-shell">
+        <header class="notifications-panel-header notifications-dialog-header">
+          <div>
+            <p class="eyebrow">YOUR UPDATES</p>
+            <h2 id="notifications-dialog-title">All notifications</h2>
+          </div>
+          <button class="notifications-close" type="button" aria-label="Close notifications">×</button>
+        </header>
+        <p class="notifications-status" role="status" aria-live="polite"></p>
+        <ul class="notifications-list notifications-full-list"></ul>
+      </div>
+    `;
+
+    const previewStatus = preview.querySelector(".notifications-status");
+    const previewList = preview.querySelector(".notifications-list");
+    const previewNote = preview.querySelector(".notifications-preview-note");
+    const fullStatus = dialog.querySelector(".notifications-status");
+    const fullList = dialog.querySelector(".notifications-list");
+    const maximizeButton = preview.querySelector(".notifications-maximize");
+    const closeButton = dialog.querySelector(".notifications-close");
+    let notifications = [];
+    let loadError = "";
+    let loading = false;
+    let loadPromise = null;
+
+    function formatTimestamp(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? ""
+        : new Intl.DateTimeFormat(undefined, {
+          dateStyle: "medium",
+          timeStyle: "short",
+        }).format(date);
+    }
+
+    function renderList(list, status, entries) {
+      list.replaceChildren();
+      if (loadError) {
+        status.textContent = loadError;
+      } else if (loading && notifications.length === 0) {
+        status.textContent = "Loading notifications…";
+        return;
+      } else {
+        status.textContent = notifications.length === 0
+          ? "You're all caught up."
+          : "";
+      }
+
+      entries.forEach((notification) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.className = `notification-item${notification.readAt ? "" : " is-unread"}`;
+        link.href = notification.url;
+
+        const copy = document.createElement("span");
+        copy.className = "notification-item-copy";
+        const title = document.createElement("strong");
+        title.textContent = notification.title;
+        const body = document.createElement("span");
+        body.textContent = notification.body;
+        copy.append(title, body);
+
+        const timestamp = document.createElement("time");
+        timestamp.textContent = formatTimestamp(notification.createdAt);
+        timestamp.dateTime = notification.createdAt;
+        link.append(copy, timestamp);
+
+        link.addEventListener("click", async (event) => {
+          if (notification.readAt) return;
+          event.preventDefault();
+          try {
+            await markNotificationRead(notification.id);
+            notification.readAt = new Date().toISOString();
+            render();
+            window.location.assign(link.href);
+          } catch (error) {
+            loadError = `Could not mark notification as read: ${error.message}`;
+            console.error("Could not mark notification as read:", error);
+            render();
+          }
+        });
+
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+    }
+
+    function render() {
+      const unreadCount = notifications.filter((notification) => !notification.readAt).length;
+      count.hidden = unreadCount === 0;
+      count.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+      toggle.setAttribute(
+        "aria-label",
+        unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"
+      );
+      previewNote.hidden = notifications.length === 0;
+      previewNote.textContent = notifications.length > 5
+        ? `Showing 5 of ${notifications.length} notifications. Maximize to view all.`
+        : "Maximize to open the full notification list.";
+      renderList(previewList, previewStatus, notifications.slice(0, 5));
+      renderList(fullList, fullStatus, notifications);
+    }
+
+    function loadNotifications() {
+      if (loadPromise) return loadPromise;
+      loading = true;
+      loadError = "";
+      render();
+      loadPromise = fetchNotifications()
+        .then((result) => {
+          notifications = result;
+        })
+        .catch((error) => {
+          loadError = `Could not load notifications: ${error.message}`;
+          console.error("Could not load notifications:", error);
+        })
+        .finally(() => {
+          loading = false;
+          loadPromise = null;
+          render();
+        });
+      return loadPromise;
+    }
+
+    toggle.setAttribute("aria-controls", preview.id);
+    toggle.addEventListener("click", () => {
+      const open = preview.hidden;
+      preview.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      if (open) void loadNotifications();
+    });
+    maximizeButton.addEventListener("click", () => {
+      preview.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      dialog.showModal();
+      void loadNotifications();
+    });
+    closeButton.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => toggle.focus());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!wrapper.contains(event.target)) {
+        preview.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !preview.hidden) {
+        preview.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+
+    wrapper.append(toggle, preview);
+    container.insertBefore(wrapper, profileMenu);
+    container.appendChild(dialog);
+    void loadNotifications();
+    window.setInterval(() => {
+      if (!document.hidden) void loadNotifications();
+    }, 60_000);
+  }
+
   document.addEventListener("DOMContentLoaded", async () => {
     initMobileInputFocusGuard();
     initMobilePetPeek();
     const logoutButton = document.getElementById("logout-button");
     const updateProfileMenu = createProfileMenu(logoutButton);
+    const profileMenu = logoutButton?.closest(".profile-menu");
+    if (profileMenu) {
+      const headerActions = document.createElement("div");
+      headerActions.className = "topbar-actions";
+      profileMenu.parentNode.insertBefore(headerActions, profileMenu);
+      headerActions.appendChild(profileMenu);
+      createNotificationCenter(headerActions, profileMenu);
+    }
 
     try {
       const { user } = await fetchCurrentUser();

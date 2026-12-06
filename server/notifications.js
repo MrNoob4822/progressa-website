@@ -36,6 +36,8 @@ const ADVISORY_LOCK_ID = 7413021;
 let schedulerStarted = false;
 
 async function sendToUser(client, userId, payload) {
+    if (!isPushConfigured) return false;
+
     const { rows } = await client.query(
         'SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE user_id = $1',
         [userId]
@@ -78,6 +80,36 @@ async function recordDelivery(client, userId, deliveryKey) {
     );
 }
 
+async function recordNotification(client, userId, notificationKey, title, body, url) {
+    await client.query(
+        `INSERT INTO app_notifications (user_id, notification_key, title, body, url)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (user_id, notification_key) DO NOTHING`,
+        [userId, notificationKey, title, body, url]
+    );
+}
+
+async function shouldProcessNotification(client, userId, notificationKey) {
+    const { rows } = await client.query(
+        `SELECT
+             EXISTS (
+                 SELECT 1 FROM app_notifications
+                 WHERE user_id = $1 AND notification_key = $2
+             ) AS has_notification,
+             EXISTS (
+                 SELECT 1 FROM push_subscriptions WHERE user_id = $1
+             ) AS has_subscription,
+             EXISTS (
+                 SELECT 1 FROM notification_deliveries
+                 WHERE user_id = $1 AND delivery_key = $2
+             ) AS push_delivered`,
+        [userId, notificationKey]
+    );
+    const state = rows[0];
+    return !state.has_notification ||
+        (isPushConfigured && state.has_subscription && !state.push_delivered);
+}
+
 async function sendTaskReminders(client) {
     const { rows } = await client.query(
         `SELECT t.id, t.user_id, t.title, t.due_at, t.reminder_minutes
@@ -92,19 +124,6 @@ async function sendTaskReminders(client) {
                t.due_at > NOW()
                OR (t.reminder_minutes = 0 AND t.due_at >= NOW() - INTERVAL '5 minutes')
            )
-           AND EXISTS (
-               SELECT 1 FROM push_subscriptions ps WHERE ps.user_id = t.user_id
-           )
-           AND NOT EXISTS (
-               SELECT 1
-               FROM notification_deliveries nd
-               WHERE nd.user_id = t.user_id
-                 AND nd.delivery_key = CONCAT(
-                     'task:', t.id, ':',
-                     FLOOR(EXTRACT(EPOCH FROM t.due_at) * 1000)::BIGINT, ':',
-                     t.reminder_minutes
-                 )
-           )
          ORDER BY t.due_at`,
         []
     );
@@ -113,13 +132,19 @@ async function sendTaskReminders(client) {
         const reminderMinutes = Number(task.reminder_minutes);
         const dueTimestamp = new Date(task.due_at);
         const deliveryKey = `task:${task.id}:${dueTimestamp.getTime()}:${reminderMinutes}`;
+        if (!await shouldProcessNotification(client, task.user_id, deliveryKey)) continue;
+
         const reminderText = reminderMinutes === 0
             ? 'This task is due now.'
             : `${reminderMinutes} minute${reminderMinutes === 1 ? '' : 's'} before it is due.`;
+        const title = 'Task reminder';
+        const body = `${task.title} — ${reminderText}`;
+        const url = `tasks.html#task-${task.id}`;
+        await recordNotification(client, task.user_id, deliveryKey, title, body, url);
         const delivered = await sendToUser(client, task.user_id, {
-            title: 'Task reminder',
-            body: `${task.title} — ${reminderText}`,
-            data: { url: `tasks.html#task-${task.id}` },
+            title,
+            body,
+            data: { url },
         });
         if (delivered) await recordDelivery(client, task.user_id, deliveryKey);
     }
@@ -136,10 +161,7 @@ async function sendRecurringTaskReminders(client) {
            AND t.status IN ('pending', 'in_progress')
            AND t.due_at IS NOT NULL
            AND t.reminder_minutes IS NOT NULL
-           AND t.reminder_minutes >= 0
-           AND EXISTS (
-               SELECT 1 FROM push_subscriptions ps WHERE ps.user_id = t.user_id
-           )`,
+           AND t.reminder_minutes >= 0`,
         []
     );
     const now = new Date();
@@ -189,20 +211,19 @@ async function sendRecurringTaskReminders(client) {
             if (now.getTime() < reminderAt || now.getTime() > reminderAt + 5 * 60_000) continue;
 
             const deliveryKey = `task:${task.id}:${occurrenceDate}:${reminderMinutes}`;
-            const { rowCount: alreadySent } = await client.query(
-                `SELECT 1 FROM notification_deliveries
-                 WHERE user_id = $1 AND delivery_key = $2`,
-                [task.user_id, deliveryKey]
-            );
-            if (alreadySent) continue;
+            if (!await shouldProcessNotification(client, task.user_id, deliveryKey)) continue;
 
             const reminderText = reminderMinutes === 0
                 ? 'This task is due now.'
                 : `${reminderMinutes} minute${reminderMinutes === 1 ? '' : 's'} before it is due.`;
+            const title = 'Task reminder';
+            const body = `${task.title} — ${reminderText}`;
+            const url = `tasks.html#task-${task.id}`;
+            await recordNotification(client, task.user_id, deliveryKey, title, body, url);
             const delivered = await sendToUser(client, task.user_id, {
-                title: 'Task reminder',
-                body: `${task.title} — ${reminderText}`,
-                data: { url: `tasks.html#task-${task.id}` },
+                title,
+                body,
+                data: { url },
             });
             if (delivered) await recordDelivery(client, task.user_id, deliveryKey);
             break;
@@ -225,9 +246,6 @@ async function sendDateOnlyTaskReminders(client) {
            AND (
                (t.task_type = 'progressive' AND t.end_date IS NOT NULL)
                OR (t.task_type = 'one_time' AND t.scheduled_date IS NOT NULL)
-           )
-           AND EXISTS (
-               SELECT 1 FROM push_subscriptions ps WHERE ps.user_id = t.user_id
            )`,
         []
     );
@@ -259,20 +277,19 @@ async function sendDateOnlyTaskReminders(client) {
         if (now.getTime() < reminderAt || now.getTime() > reminderAt + 5 * 60_000) continue;
 
         const deliveryKey = `task:${task.id}:date:${task.reminder_date}:${reminderMinutes}`;
-        const { rowCount: alreadySent } = await client.query(
-            `SELECT 1 FROM notification_deliveries
-             WHERE user_id = $1 AND delivery_key = $2`,
-            [task.user_id, deliveryKey]
-        );
-        if (alreadySent) continue;
+        if (!await shouldProcessNotification(client, task.user_id, deliveryKey)) continue;
 
         const reminderText = reminderMinutes === 0
             ? 'This task is due today.'
             : `${reminderMinutes} minute${reminderMinutes === 1 ? '' : 's'} before it is due.`;
+        const title = 'Task reminder';
+        const body = `${task.title} — ${reminderText}`;
+        const url = `tasks.html#task-${task.id}`;
+        await recordNotification(client, task.user_id, deliveryKey, title, body, url);
         const delivered = await sendToUser(client, task.user_id, {
-            title: 'Task reminder',
-            body: `${task.title} — ${reminderText}`,
-            data: { url: `tasks.html#task-${task.id}` },
+            title,
+            body,
+            data: { url },
         });
         if (delivered) await recordDelivery(client, task.user_id, deliveryKey);
     }
@@ -280,9 +297,7 @@ async function sendDateOnlyTaskReminders(client) {
 
 async function sendDailySummaries(client) {
     const { rows: users } = await client.query(
-        `SELECT DISTINCT u.id, u.timezone
-         FROM users u
-         JOIN push_subscriptions ps ON ps.user_id = u.id`
+        `SELECT id, timezone FROM users`
     );
     const now = new Date();
 
@@ -300,12 +315,7 @@ async function sendDailySummaries(client) {
         if (localTime.minutes < DAILY_REMINDER_HOUR * 60) continue;
 
         const deliveryKey = `daily:${localTime.date}`;
-        const { rowCount: alreadySent } = await client.query(
-            `SELECT 1 FROM notification_deliveries
-             WHERE user_id = $1 AND delivery_key = $2`,
-            [user.id, deliveryKey]
-        );
-        if (alreadySent) continue;
+        if (!await shouldProcessNotification(client, user.id, deliveryKey)) continue;
 
         const { rows: tasks } = await client.query(
             `SELECT t.id, t.title
@@ -353,6 +363,7 @@ async function sendDailySummaries(client) {
         const body = tasks.length === 1
             ? `${firstTaskTitle} is scheduled for today.`
             : `${tasks.length} tasks today. Start with: ${firstTaskTitle}.`;
+        await recordNotification(client, user.id, deliveryKey, "Today's tasks", body, 'tasks.html');
         const delivered = await sendToUser(client, user.id, {
             title: "Today's tasks",
             body,
@@ -408,7 +419,7 @@ export async function sendTestNotification(userId) {
 }
 
 export function startNotificationScheduler() {
-    if (schedulerStarted || !isPushConfigured) return;
+    if (schedulerStarted) return;
     schedulerStarted = true;
 
     const run = () => {

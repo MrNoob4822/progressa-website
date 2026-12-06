@@ -37,6 +37,61 @@ function isValidTimezone(timezone) {
     }
 }
 
+router.get('/', requireAuth, async (req, res) => {
+    try {
+        const { rows } = await pool.query(
+            `SELECT id, title, body, url, created_at, read_at
+             FROM app_notifications
+             WHERE user_id = $1
+             ORDER BY created_at DESC, id DESC`,
+            [req.user.id]
+        );
+        res.json({
+            notifications: rows.map((row) => ({
+                id: String(row.id),
+                title: row.title,
+                body: row.body,
+                url: row.url,
+                createdAt: row.created_at,
+                readAt: row.read_at,
+            })),
+        });
+    } catch (error) {
+        console.error('GET /api/notifications error:', error);
+        res.status(500).json({ error: 'Failed to load notifications.' });
+    }
+});
+
+router.patch('/:notificationId/read', requireAuth, async (req, res) => {
+    const { notificationId } = req.params;
+    if (!/^[1-9]\d{0,18}$/.test(notificationId) ||
+        (notificationId.length === 19 && notificationId > '9223372036854775807')) {
+        return res.status(400).json({ error: 'Provide a valid notification id.' });
+    }
+
+    try {
+        const { rows } = await pool.query(
+            `UPDATE app_notifications
+             SET read_at = COALESCE(read_at, NOW())
+             WHERE id = $1 AND user_id = $2
+             RETURNING id, read_at`,
+            [notificationId, req.user.id]
+        );
+        if (!rows.length) {
+            return res.status(404).json({ error: 'Notification not found.' });
+        }
+        res.json({
+            notification: {
+                id: String(rows[0].id),
+                readAt: rows[0].read_at,
+            },
+        });
+    } catch (error) {
+        console.error('PATCH /api/notifications/:notificationId/read error:', error);
+        res.status(500).json({ error: 'Failed to update notification.' });
+    }
+});
+
 router.get('/public-key', (req, res) => {
     res.json({
         configured: isPushConfigured,

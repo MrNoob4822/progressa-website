@@ -80,6 +80,19 @@ function apiPatch(endpoint, data) {
   return sendRequest(endpoint, "PATCH", data);
 }
 
+function fetchNotifications() {
+  return apiGet("/api/notifications").then((data) => {
+    if (!Array.isArray(data.notifications)) {
+      throw new Error("The server returned an invalid notifications response.");
+    }
+    return data.notifications;
+  });
+}
+
+function markNotificationRead(notificationId) {
+  return apiPatch(`/api/notifications/${encodeURIComponent(notificationId)}/read`, {});
+}
+
 function apiDelete(endpoint, data = null) {
   return sendRequest(endpoint, "DELETE", data);
 }
