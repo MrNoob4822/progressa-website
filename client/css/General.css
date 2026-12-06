@@ -3105,11 +3105,105 @@ dialog::backdrop {
 }
 
 .pet-visual {
+  position: relative;
   display: grid;
+  overflow: hidden;
   place-items: center;
   border-left: 1px solid #f1ecea;
   font-size: 94px;
   filter: drop-shadow(0 12px 12px rgb(115 23 28 / 14%));
+}
+
+.streak-pet-gif {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  max-width: 148px;
+  height: 78%;
+  max-height: 148px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.pet-visual-fallback {
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+}
+
+.has-stage-fire {
+  background: radial-gradient(circle at 52% 66%, rgb(255 120 32 / 28%) 0%, rgb(251 191 36 / 18%) 36%, rgb(34 211 238 / 14%) 64%, transparent 82%);
+}
+
+.pet-fire-aura {
+  position: absolute;
+  inset: 8%;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 62%, rgb(255 154 46 / 45%) 0%, rgb(249 115 22 / 28%) 42%, rgb(34 211 238 / 22%) 68%, transparent 78%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.pet-fire-flames {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pet-fire-flames i {
+  position: absolute;
+  bottom: 14%;
+  width: 12px;
+  height: 18px;
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 70%, #fef08a 0%, #fb923c 55%, rgb(239 68 68 / 85%) 100%);
+  box-shadow: 0 0 10px rgb(251 146 60 / 65%);
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pet-fire-aura {
+    animation: petFirePulse 2.4s ease-in-out infinite;
+  }
+
+  .pet-fire-flames i {
+    animation: petFlameRise 1.9s ease-in-out infinite;
+  }
+}
+
+.pet-fire-flames i:nth-child(1) { left: 18%; width: 10px; height: 16px; animation-delay: 0s; }
+.pet-fire-flames i:nth-child(2) { left: 32%; width: 13px; height: 20px; animation-delay: 0.35s; }
+.pet-fire-flames i:nth-child(3) { left: 48%; width: 11px; height: 17px; animation-delay: 0.75s; background: radial-gradient(circle at 50% 70%, #ecfeff 0%, #22d3ee 60%, rgb(14 165 233 / 85%) 100%); box-shadow: 0 0 10px rgb(34 211 238 / 65%); }
+.pet-fire-flames i:nth-child(4) { left: 64%; width: 12px; height: 19px; animation-delay: 0.2s; }
+.pet-fire-flames i:nth-child(5) { left: 78%; width: 9px; height: 15px; animation-delay: 0.9s; }
+.pet-fire-flames i:nth-child(6) { left: 26%; bottom: 26%; width: 8px; height: 13px; animation-delay: 1.2s; background: radial-gradient(circle at 50% 70%, #ecfeff 0%, #22d3ee 60%, rgb(14 165 233 / 85%) 100%); box-shadow: 0 0 8px rgb(34 211 238 / 60%); }
+
+@keyframes petFirePulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes petFlameRise {
+  0% {
+    transform: translateY(6px) scale(0.85);
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-48px) scale(0.45);
+    opacity: 0;
+  }
 }
 
 .today-card,
@@ -3774,9 +3868,11 @@ dialog::backdrop {
 }
 
 .pet-stage-visual {
+  position: relative;
   display: grid;
   grid-column: 2;
   grid-row: 1;
+  overflow: hidden;
   place-items: center;
   border-left: 1px solid #f1ecea;
   font-size: 125px;
@@ -4624,6 +4720,12 @@ dialog::backdrop {
 
   .pet-visual {
     font-size: 62px;
+  }
+
+  .pet-visual .streak-pet-gif,
+  .pet-stage-visual .streak-pet-gif {
+    width: 84%;
+    height: 84%;
   }
 
   .pet-progress-track {

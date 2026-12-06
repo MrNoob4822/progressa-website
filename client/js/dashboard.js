@@ -89,7 +89,12 @@
     document.getElementById("streak-count").textContent = pet.currentStreak || 0;
     document.getElementById("pet-stage").textContent =
       `Stage ${pet.stage || 1} of ${pet.totalStages || 5} · ${pet.stageName || "Mystery Egg"}`;
-    document.getElementById("pet-visual").textContent = pet.emoji || "🥚";
+    const petVisualEl = document.getElementById("pet-visual");
+    if (typeof renderStreakPetVisual === "function") {
+      renderStreakPetVisual(petVisualEl, pet);
+    } else {
+      petVisualEl.textContent = pet.emoji || "🥚";
+    }
 
     const milestones = [3, 7, 14, 30];
     const streak = pet.currentStreak || 0;

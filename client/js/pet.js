@@ -3,7 +3,12 @@
     try {
       const pet = await fetchPet();
       document.getElementById("pet-name").textContent = pet.petName || "Eggy";
-      document.getElementById("pet-stage-visual").textContent = pet.emoji || "🥚";
+      const visualEl = document.getElementById("pet-stage-visual");
+      if (typeof renderStreakPetVisual === "function") {
+        renderStreakPetVisual(visualEl, pet);
+      } else {
+        visualEl.textContent = pet.emoji || "🥚";
+      }
       document.getElementById("pet-current-streak").textContent = pet.currentStreak || 0;
       document.getElementById("pet-stage-label").textContent =
         `Stage ${pet.stage || 1} of ${pet.totalStages || 5} · ${pet.stageName || "Mystery Egg"}`;

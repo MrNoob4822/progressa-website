@@ -220,3 +220,41 @@ function closeModal() {
   const modal = document.getElementById("global-modal");
   if (modal) modal.classList.remove("show");
 }
+
+function renderStreakPetVisual(container, pet) {
+  if (!container) return;
+  const stage = Math.max(1, Number(pet?.stage) || 1);
+  const emoji = pet?.emoji || "🥚";
+  const stageName = pet?.stageName || "Streak pet";
+  const gifUrl = pet?.gifUrl || `/assets/streak/chick_stage${Math.min(4, stage)}.gif`;
+
+  container.replaceChildren();
+  container.dataset.petStage = String(stage);
+  container.classList.toggle("has-stage-fire", stage >= 5);
+
+  if (stage >= 5) {
+    const aura = document.createElement("span");
+    aura.className = "pet-fire-aura";
+    aura.setAttribute("aria-hidden", "true");
+    const flames = document.createElement("span");
+    flames.className = "pet-fire-flames";
+    flames.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 6; i += 1) {
+      flames.appendChild(document.createElement("i"));
+    }
+    container.append(aura, flames);
+  }
+
+  const img = document.createElement("img");
+  img.className = "streak-pet-gif";
+  img.src = gifUrl;
+  img.alt = stageName;
+  img.addEventListener("error", () => {
+    img.remove();
+    const fallback = document.createElement("span");
+    fallback.className = "pet-visual-fallback";
+    fallback.textContent = emoji;
+    container.appendChild(fallback);
+  });
+  container.appendChild(img);
+}
