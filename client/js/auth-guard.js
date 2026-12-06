@@ -110,6 +110,20 @@
     }
   }
 
+  function resolvePetStage(pet) {
+    const numericStage = Number(pet?.stage);
+    if (Number.isFinite(numericStage) && numericStage >= 1) {
+      return Math.min(5, Math.max(1, numericStage));
+    }
+    const streak = Number(pet?.currentStreak);
+    if (!Number.isFinite(streak)) return 1;
+    if (streak >= 30) return 5;
+    if (streak >= 14) return 4;
+    if (streak >= 7) return 3;
+    if (streak >= 3) return 2;
+    return 1;
+  }
+
   function initMobilePetPeek() {
     const page = window.location.pathname.split("/").pop() || "index.html";
     if (page.includes("_test") || page === "pet.html" || page === "login.html") return;
@@ -120,35 +134,50 @@
     dock.className = "pet-peek-dock";
     dock.setAttribute("aria-label", "Streak Pet");
 
-    const link = document.createElement("a");
-    link.className = "pet-peek-pill";
-    link.href = "pet.html";
-
-    const emojiSpan = document.createElement("span");
-    emojiSpan.className = "pet-peek-emoji";
-    emojiSpan.setAttribute("aria-hidden", "true");
-
-    const textSpan = document.createElement("span");
-    textSpan.className = "pet-peek-text";
-
-    link.append(emojiSpan, textSpan);
-
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
     closeBtn.className = "pet-peek-close";
     closeBtn.setAttribute("aria-label", "Hide Streak Pet shortcut");
     closeBtn.textContent = "×";
 
-    dock.append(link, closeBtn);
+    const link = document.createElement("a");
+    link.className = "pet-peek-pill";
+    link.href = "pet.html";
+
+    const textSpan = document.createElement("span");
+    textSpan.className = "pet-peek-text";
+
+    const avatarSpan = document.createElement("span");
+    avatarSpan.className = "pet-peek-avatar";
+    avatarSpan.setAttribute("aria-hidden", "true");
+
+    link.append(textSpan, avatarSpan);
+    dock.append(closeBtn, link);
     document.body.appendChild(dock);
 
+    let renderedStage = null;
     const syncBadge = () => {
       const cached = readCachedPetBadge();
-      emojiSpan.textContent = cached?.emoji || "🔥";
       const streakValue = Number.isFinite(Number(cached?.currentStreak)) ? Number(cached.currentStreak) : null;
-      textSpan.textContent = streakValue !== null ? `${cached.petName || "Pet"} · ${streakValue}d` : "Streak Pet";
+      const stage = resolvePetStage(cached);
+      dock.dataset.petStage = String(stage);
+      textSpan.textContent = streakValue !== null ? `${cached?.petName || "Eggy"} · ${streakValue}d` : "Streak Pet";
+      if (renderedStage !== stage || !avatarSpan.firstElementChild) {
+        if (typeof renderStreakPetVisual === "function") {
+          renderStreakPetVisual(avatarSpan, {
+            stage,
+            stageName: cached?.stageName || `Stage ${stage}`,
+          });
+        } else {
+          avatarSpan.textContent = cached?.emoji || "🔥";
+        }
+        renderedStage = stage;
+      }
     };
     syncBadge();
+    if ((!readCachedPetBadge()?.stage || !readCachedPetBadge()?.petName) && typeof fetchPet === "function") {
+      fetchPet().catch(() => null);
+    }
     window.addEventListener("progressa:pet-updated", syncBadge);
 
     let hideTimer = null;

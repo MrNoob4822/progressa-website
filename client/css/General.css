@@ -3114,14 +3114,24 @@ dialog::backdrop {
   filter: drop-shadow(0 12px 12px rgb(115 23 28 / 14%));
 }
 
-.pet-visual.has-stage-blaze,
-.pet-stage-visual.has-stage-blaze {
-  background: radial-gradient(circle at 50% 62%, rgb(251 146 60 / 24%) 0%, rgb(239 68 68 / 12%) 54%, transparent 78%);
+:is(.pet-visual, .pet-stage-visual)[data-pet-stage="1"] {
+  background: linear-gradient(165deg, #fffbeb 0%, #fef3c7 52%, #fde68a 100%);
 }
 
-.pet-visual.has-stage-fire,
-.pet-stage-visual.has-stage-fire {
-  background: radial-gradient(circle at 52% 66%, rgb(255 120 32 / 26%) 0%, rgb(251 191 36 / 16%) 36%, rgb(34 211 238 / 18%) 64%, transparent 82%);
+:is(.pet-visual, .pet-stage-visual)[data-pet-stage="2"] {
+  background: linear-gradient(165deg, #fff7ed 0%, #ffedd5 52%, #fed7aa 100%);
+}
+
+:is(.pet-visual, .pet-stage-visual)[data-pet-stage="3"] {
+  background: linear-gradient(165deg, #fefce8 0%, #fef08a 52%, #fde047 100%);
+}
+
+:is(.pet-visual, .pet-stage-visual)[data-pet-stage="4"] {
+  background: linear-gradient(165deg, #fff1f2 0%, #fecdd3 44%, #fdba74 100%);
+}
+
+:is(.pet-visual, .pet-stage-visual)[data-pet-stage="5"] {
+  background: linear-gradient(165deg, #ecfeff 0%, #a5f3fc 44%, #fed7aa 100%);
 }
 
 .css-pet {
@@ -3134,8 +3144,12 @@ dialog::backdrop {
   pointer-events: none;
 }
 
+.pet-visual .css-pet {
+  transform: scale(1.06);
+}
+
 .pet-stage-visual .css-pet {
-  transform: scale(1.32);
+  transform: scale(1.42);
 }
 
 .css-pet-nest {
@@ -5684,8 +5698,29 @@ dialog::backdrop {
   color: var(--ink);
 }
 
+:root[data-theme="dark"] .pet-visual,
 :root[data-theme="dark"] .pet-stage-visual {
   border-left-color: var(--line);
+}
+
+:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="1"] {
+  background: linear-gradient(165deg, #2d2518 0%, #3a2e19 52%, #473619 100%);
+}
+
+:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="2"] {
+  background: linear-gradient(165deg, #312119 0%, #3f271a 52%, #4d2e1b 100%);
+}
+
+:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="3"] {
+  background: linear-gradient(165deg, #302b16 0%, #3f3616 52%, #4d4017 100%);
+}
+
+:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="4"] {
+  background: linear-gradient(165deg, #381d20 0%, #482124 44%, #4c2b1b 100%);
+}
+
+:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="5"] {
+  background: linear-gradient(165deg, #16333c 0%, #19424d 46%, #3c291d 100%);
 }
 
 :root[data-theme="dark"] .calendar-day.outside-month {
@@ -6957,14 +6992,57 @@ dialog::backdrop {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 6px 8px 6px 10px;
+    padding: 4px 0 4px 8px;
     border: 1px solid var(--line);
     border-right: 0;
     border-radius: 999px 0 0 999px;
     background: var(--surface, #fff);
-    box-shadow: 0 6px 20px rgb(34 24 24 / 14%);
-    transform: translateX(calc(100% + 16px));
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 8px 22px rgb(34 24 24 / 15%);
+    transform: translateX(calc(100% + 24px));
+    opacity: 0;
+    pointer-events: none;
+    overflow: visible;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  .pet-peek-dock[data-pet-stage="1"] {
+    background: linear-gradient(135deg, #fffdf4 0%, #fef3c7 100%);
+  }
+
+  .pet-peek-dock[data-pet-stage="2"] {
+    background: linear-gradient(135deg, #fffaf4 0%, #ffedd5 100%);
+  }
+
+  .pet-peek-dock[data-pet-stage="3"] {
+    background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+  }
+
+  .pet-peek-dock[data-pet-stage="4"] {
+    background: linear-gradient(135deg, #fff5f6 0%, #fecdd3 52%, #fed7aa 100%);
+  }
+
+  .pet-peek-dock[data-pet-stage="5"] {
+    background: linear-gradient(135deg, #f0fdff 0%, #cffafe 56%, #fed7aa 100%);
+  }
+
+  :root[data-theme="dark"] .pet-peek-dock[data-pet-stage="1"] {
+    background: linear-gradient(135deg, #272219 0%, #3d311b 100%);
+  }
+
+  :root[data-theme="dark"] .pet-peek-dock[data-pet-stage="2"] {
+    background: linear-gradient(135deg, #272019 0%, #432b19 100%);
+  }
+
+  :root[data-theme="dark"] .pet-peek-dock[data-pet-stage="3"] {
+    background: linear-gradient(135deg, #272517 0%, #423915 100%);
+  }
+
+  :root[data-theme="dark"] .pet-peek-dock[data-pet-stage="4"] {
+    background: linear-gradient(135deg, #2a181c 0%, #4c1d24 58%, #542a16 100%);
+  }
+
+  :root[data-theme="dark"] .pet-peek-dock[data-pet-stage="5"] {
+    background: linear-gradient(135deg, #16242b 0%, #16404d 58%, #4b2d1b 100%);
   }
 
   .pet-peek-dock[hidden] {
@@ -6973,28 +7051,50 @@ dialog::backdrop {
 
   .pet-peek-dock.is-visible {
     transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .pet-peek-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 2px;
     color: var(--ink);
     font-size: 11px;
     font-weight: 700;
+    line-height: 1.1;
     text-decoration: none;
+    white-space: nowrap;
   }
 
-  .pet-peek-emoji {
-    font-size: 16px;
-    line-height: 1;
-    animation: pet-peek-bob 1.8s ease-in-out infinite;
+  .pet-peek-avatar {
+    position: relative;
+    display: grid;
+    width: 50px;
+    height: 40px;
+    margin: -8px -4px -4px 0;
+    place-items: center;
+    flex: 0 0 auto;
+    overflow: visible;
+    filter: drop-shadow(-3px 4px 6px rgb(34 24 24 / 16%));
+  }
+
+  .pet-peek-avatar .css-pet {
+    transform-origin: 78% 72%;
+    transform: translateX(8px) scale(0.5) rotate(-18deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pet-peek-avatar .css-pet {
+      animation: pet-peek-tilt 2.4s ease-in-out infinite;
+    }
   }
 
   .pet-peek-close {
     display: grid;
     width: 20px;
     height: 20px;
+    flex: 0 0 auto;
     place-items: center;
     border: 0;
     border-radius: 50%;
@@ -7005,9 +7105,13 @@ dialog::backdrop {
     cursor: pointer;
   }
 
-  @keyframes pet-peek-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
+  @keyframes pet-peek-tilt {
+    0%, 100% {
+      transform: translateX(8px) scale(0.5) rotate(-18deg);
+    }
+    50% {
+      transform: translate(4px, -1px) scale(0.52) rotate(-25deg);
+    }
   }
 }
 

@@ -255,16 +255,49 @@ function deleteJournal(id) {
   return apiDelete(`/api/journals/${id}`);
 }
 
+function cachePetBadge(pet) {
+  if (!pet || typeof pet !== "object") return pet;
+  const streak = Number(pet.currentStreak ?? 0);
+  const stage =
+    Number(pet.stage) ||
+    (streak >= 30 ? 5 : streak >= 14 ? 4 : streak >= 7 ? 3 : streak >= 3 ? 2 : 1);
+  try {
+    localStorage.setItem(
+      "progressa_pet_badge",
+      JSON.stringify({
+        emoji: pet.emoji || "🥚",
+        petName: pet.petName || "Eggy",
+        currentStreak: streak,
+        stage,
+        stageName: pet.stageName || "",
+      })
+    );
+    window.dispatchEvent(new CustomEvent("progressa:pet-updated"));
+  } catch {
+  }
+  return pet;
+}
+
 function fetchPet() {
-  return apiGet("/api/pet").then((data) => (data && data.pet ? data.pet : data || {}));
+  return apiGet("/api/pet").then((data) => cachePetBadge(data && data.pet ? data.pet : data || {}));
 }
 
 function recordPetActivity(source) {
-  return apiPost("/api/pet/activity", { source });
+  return apiPost("/api/pet/activity", { source }).then((data) => {
+    if (data && (data.pet || Number.isFinite(Number(data.currentStreak)))) {
+      cachePetBadge(data.pet || data);
+    }
+    return data;
+  });
 }
 
 function updatePet(data) {
-  return apiPatch("/api/pet", data);
+  return apiPatch("/api/pet", data).then((res) => {
+    if (res && (res.pet || Number.isFinite(Number(res.currentStreak)))) {
+      cachePetBadge(res.pet || res);
+    }
+    return res;
+  });
 }
 
 function fetchJournalAI(userInput, context = {}) {
@@ -590,4 +623,111 @@ function resolveReviewerMimeType(file) {
     return rawType;
   }
   return REVIEWER_EXT_MIME_MAP[ext] || "";
+}
+
+function createPetFace(eyesTop, cheeksTop, beakTop) {
+  const face = document.createDocumentFragment();
+  const eyes = document.createElement("div");
+  eyes.className = "css-pet-eyes";
+  if (eyesTop) eyes.style.top = eyesTop;
+  const eyeL = document.createElement("span");
+  eyeL.className = "css-pet-eye";
+  const eyeR = document.createElement("span");
+  eyeR.className = "css-pet-eye";
+  eyes.append(eyeL, eyeR);
+
+  const cheeks = document.createElement("div");
+  cheeks.className = "css-pet-cheeks";
+  if (cheeksTop) cheeks.style.top = cheeksTop;
+  const cheekL = document.createElement("span");
+  cheekL.className = "css-pet-cheek";
+  const cheekR = document.createElement("span");
+  cheekR.className = "css-pet-cheek";
+  cheeks.append(cheekL, cheekR);
+
+  const beak = document.createElement("div");
+  beak.className = "css-pet-beak";
+  if (beakTop) beak.style.top = beakTop;
+
+  face.append(eyes, cheeks, beak);
+  return face;
+}
+
+function renderStreakPetVisual(container, pet) {
+  if (!container) return;
+  const stage = Math.min(5, Math.max(1, Number(pet?.stage) || 1));
+  const stageName = pet?.stageName || "Streak pet";
+
+  container.replaceChildren();
+  container.setAttribute("aria-label", stageName);
+  container.dataset.petStage = String(stage);
+  container.classList.toggle("has-stage-blaze", stage === 4);
+  container.classList.toggle("has-stage-fire", stage >= 5);
+
+  const scene = document.createElement("div");
+  scene.className = `css-pet css-pet-stage-${stage}`;
+  scene.setAttribute("aria-hidden", "true");
+
+  if (stage === 1) {
+    const nest = document.createElement("div");
+    nest.className = "css-pet-nest";
+    const egg = document.createElement("div");
+    egg.className = "css-pet-egg";
+    const crack = document.createElement("div");
+    crack.className = "css-pet-crack";
+    egg.appendChild(crack);
+    scene.append(nest, egg);
+  } else if (stage === 2) {
+    const hatchling = document.createElement("div");
+    hatchling.className = "css-pet-hatchling";
+    const head = document.createElement("div");
+    head.className = "css-pet-hatchling-head";
+    head.appendChild(createPetFace("16px", "23px", "22px"));
+    const cup = document.createElement("div");
+    cup.className = "css-pet-shell-cup";
+    hatchling.append(head, cup);
+    scene.appendChild(hatchling);
+  } else {
+    if (stage >= 4) {
+      const aura = document.createElement("div");
+      aura.className = `css-pet-aura ${stage >= 5 ? "css-pet-aura-legend" : "css-pet-aura-blaze"}`;
+      scene.appendChild(aura);
+    }
+    if (stage >= 5) {
+      const embers = document.createElement("div");
+      embers.className = "css-pet-embers";
+      for (let i = 0; i < 4; i += 1) {
+        embers.appendChild(document.createElement("i"));
+      }
+      scene.appendChild(embers);
+    }
+
+    const chick = document.createElement("div");
+    chick.className = `css-pet-chick${stage === 4 ? " is-blaze" : stage >= 5 ? " is-legend" : ""}`;
+    if (stage >= 5) {
+      const crown = document.createElement("div");
+      crown.className = "css-pet-crown";
+      chick.appendChild(crown);
+    }
+    const tuft = document.createElement("div");
+    tuft.className = "css-pet-tuft";
+    const wingL = document.createElement("div");
+    wingL.className = "css-pet-wing is-left";
+    const wingR = document.createElement("div");
+    wingR.className = "css-pet-wing is-right";
+    const body = document.createElement("div");
+    body.className = "css-pet-body";
+    body.appendChild(createPetFace());
+    const feet = document.createElement("div");
+    feet.className = "css-pet-feet";
+    const footL = document.createElement("span");
+    footL.className = "css-pet-foot";
+    const footR = document.createElement("span");
+    footR.className = "css-pet-foot";
+    feet.append(footL, footR);
+    chick.append(tuft, wingL, wingR, body, feet);
+    scene.appendChild(chick);
+  }
+
+  container.appendChild(scene);
 }

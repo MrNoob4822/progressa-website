@@ -102,15 +102,21 @@
     document.getElementById("pet-progress").style.width =
       `${Math.min(100, (streak / next) * 100)}%`;
 
-    localStorage.setItem(
-      "progressa_pet_badge",
-      JSON.stringify({
-        emoji: pet.emoji || "🥚",
-        petName: pet.petName || "Eggy",
-        currentStreak: streak,
-      })
-    );
-    window.dispatchEvent(new CustomEvent("progressa:pet-updated"));
+    if (typeof cachePetBadge === "function") {
+      cachePetBadge(pet);
+    } else {
+      localStorage.setItem(
+        "progressa_pet_badge",
+        JSON.stringify({
+          emoji: pet.emoji || "🥚",
+          petName: pet.petName || "Eggy",
+          currentStreak: streak,
+          stage: pet.stage || 1,
+          stageName: pet.stageName || "Mystery Egg",
+        })
+      );
+      window.dispatchEvent(new CustomEvent("progressa:pet-updated"));
+    }
   }
 
   function taskTemplate(task) {
