@@ -757,3 +757,41 @@ function renderCalendarPriorityDotsHtml(dayTasks) {
     })
     .join("")}</span>`;
 }
+
+async function ensureActiveServiceWorker() {
+  if (typeof window === "undefined" || !("serviceWorker" in navigator) || !window.isSecureContext) {
+    throw new Error("Push notifications require a supported secure browser context.");
+  }
+  const registration = await navigator.serviceWorker.register(
+    new URL("service-worker.js", document.baseURI)
+  );
+  if (registration?.active) return registration;
+  const pending = registration?.installing || registration?.waiting;
+  if (pending && pending.state !== "activated") {
+    await new Promise((resolve, reject) => {
+      const onStateChange = () => {
+        if (pending.state === "activated") {
+          pending.removeEventListener("statechange", onStateChange);
+          resolve();
+        } else if (pending.state === "redundant") {
+          pending.removeEventListener("statechange", onStateChange);
+          reject(new Error("Service worker failed to activate."));
+        }
+      };
+      pending.addEventListener("statechange", onStateChange);
+      if (pending.state === "activated" || pending.state === "redundant") onStateChange();
+    });
+  }
+  const ready = await navigator.serviceWorker.ready;
+  if (ready?.active) return ready;
+  if (registration?.active) return registration;
+  throw new Error("Service worker is not active yet.");
+}
+
+if (typeof window !== "undefined" && "serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register(new URL("service-worker.js", document.baseURI))
+      .catch(() => {});
+  });
+}

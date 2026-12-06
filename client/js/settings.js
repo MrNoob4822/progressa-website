@@ -225,9 +225,11 @@
         await subscription.unsubscribe();
         showFeedback("notifications-feedback", "Notifications are off on this device.");
       } else {
-        const serviceWorker = await navigator.serviceWorker.register(
-          new URL("service-worker.js", document.baseURI)
-        );
+        const serviceWorker = typeof ensureActiveServiceWorker === "function"
+          ? await ensureActiveServiceWorker()
+          : await navigator.serviceWorker.register(
+              new URL("service-worker.js", document.baseURI)
+            ).then(() => navigator.serviceWorker.ready);
         const activeSubscription = await serviceWorker.pushManager.getSubscription() ||
           await serviceWorker.pushManager.subscribe({
             userVisibleOnly: true,
