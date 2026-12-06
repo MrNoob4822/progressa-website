@@ -20,6 +20,9 @@
     localStorage.setItem("progressa_theme", theme);
     localStorage.setItem("progressa_language", language);
     if (user) localStorage.setItem("progressa_user", JSON.stringify(user));
+    if (typeof window.applyProgressaLanguage === "function") {
+      window.applyProgressaLanguage(language);
+    }
   }
 
   function renderAvatar(dataUrl) {
@@ -264,6 +267,12 @@
       }
     });
   }
+
+  document.getElementById("language-choice").addEventListener("change", (event) => {
+    if (typeof window.applyProgressaLanguage === "function") {
+      window.applyProgressaLanguage(event.target.value);
+    }
+  });
 
   document.getElementById("preferences-form").addEventListener("submit", async (event) => {
     event.preventDefault();

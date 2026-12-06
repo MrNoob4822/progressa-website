@@ -6,6 +6,332 @@
     return;
   }
 
+  const FILIPINO_UI_MAP = {
+    "calendar": "Kalendaryo",
+    "create task": "Gumawa ng task",
+    "+ create task": "+ Gumawa ng task",
+    "create with ai": "Gumawa gamit ang AI",
+    "own creation": "Sariling gawa",
+    "small steps count. keep moving at your pace.": "Mahalaga ang maliliit na hakbang. Magpatuloy sa sarili mong bilis.",
+    "small steps count.": "Mahalaga ang maliliit na hakbang.",
+    "keep moving at your pace.": "Magpatuloy sa sarili mong bilis.",
+    "save": "I-save",
+    "save changes": "I-save ang mga pagbabago",
+    "cancel": "Kanselahin",
+    "dismiss": "Isara",
+    "edit": "I-edit",
+    "delete": "Burahin",
+    "view": "Tingnan",
+    "accept": "Tanggapin",
+    "reject": "Tanggihan",
+    "sign out": "Mag-sign out",
+    "profile settings": "Mga setting ng profile",
+    "good morning": "Magandang umaga",
+    "good afternoon": "Magandang hapon",
+    "good evening": "Magandang gabi",
+    "here is what deserves your attention today.": "Ito ang mga kailangan mong unahin ngayong araw.",
+    "new task": "Bagong task",
+    "+ new task": "+ Bagong task",
+    "this week": "Ngayong linggo",
+    "your streak pet": "ANG STREAK PET MO",
+    "day streak": "araw na streak",
+    "day streak 🔥": "araw na streak 🔥",
+    "meet your pet": "Tingnan ang pet mo",
+    "priority": "Prayoridad",
+    "today's tasks": "Mga task ngayon",
+    "today": "Ngayon",
+    "ask for a next step": "Magtanong para sa susunod na hakbang",
+    "listening…": "Nakikinig…",
+    "listening...": "Nakikinig…",
+    "understanding your task…": "Pinoproseso ang task mo…",
+    "understanding your task...": "Pinoproseso ang task mo…",
+    "gemini voice draft": "Draft mula sa Gemini Voice",
+    "sort by": "Ayusin ayon sa",
+    "due date": "Due date / Deadline",
+    "overdue": "Overdue",
+    "due today": "Ngayon",
+    "due tomorrow": "Bukas",
+    "later": "Sa susunod",
+    "no due date": "Walang deadline",
+    "completed": "Tapos na",
+    "select all": "Piliin lahat",
+    "delete selected": "Burahin ang napili",
+    "mark task complete": "Markahan bilang tapos na",
+    "task name": "Pangalan ng task",
+    "description": "Detalye",
+    "difficulty": "Antas ng hirap",
+    "low": "Mababa",
+    "medium": "Katamtaman",
+    "high": "Mataas",
+    "easy": "Madali",
+    "moderate": "Katamtaman",
+    "hard": "Mahirap",
+    "steps": "Mga hakbang",
+    "no steps added.": "Walang nakalagay na hakbang.",
+    "details": "Detalye",
+    "ai guide": "Gabay ng AI",
+    "selected day": "NAPILING ARAW",
+    "nothing planned": "Walang nakaplanong task",
+    "reschedule task": "I-RESCHEDULE ANG TASK",
+    "reschedule a task": "I-reschedule ang task",
+    "task to reschedule": "Task na ire-reschedule",
+    "best open days (no ai needed)": "Pinakamaluluwag na araw (hindi kailangan ng AI)",
+    "new date (manual or ai)": "Bagong petsa (manual o AI)",
+    "new date": "Bagong petsa",
+    "when are you free?": "Kailan ka bakante?",
+    "preview date": "Silipin ang petsa",
+    "ai suggest": "Magpa-suggest sa AI",
+    "ask ai": "Magpa-suggest sa AI",
+    "confirm reschedule": "Kumpirmahin ang paglipat",
+    "a moment to reflect.": "Oras para mag-reflect.",
+    "new entry": "Bagong entry",
+    "+ new entry": "+ Bagong entry",
+    "create entry": "Bagong entry",
+    "recent entries": "Mga recent na entry",
+    "what's on your mind?": "Ano ang nasa isip mo?",
+    "focused": "Nakapokus",
+    "hopeful": "Umaasa",
+    "calm": "Kalmado",
+    "tired": "Pagod",
+    "get ai reflection coach feedback": "Kumuha ng feedback mula sa AI Reflection Coach",
+    "reflect with ai": "Mag-reflect gamit ang AI",
+    "grow a little every day.": "Mag-grow nang paunti-unti araw-araw.",
+    "grow a little": "Mag-grow nang paunti-unti",
+    "every day.": "araw-araw.",
+    "milestones": "Mga Milestone",
+    "unlocked": "Nabuksan",
+    "personal ai & study reviewer.": "Personal na AI at Study Reviewer.",
+    "personal ai &": "Personal na AI at",
+    "study reviewer.": "Study Reviewer.",
+    "+ new chat": "+ Bagong Chat",
+    "+ new reviewer": "+ Bagong Chat",
+    "attach pdf / image": "Mag-attach ng PDF / Image",
+    "📎 attach file": "📎 Mag-attach ng File",
+    "summary + practice quizzes": "Summary + Practice Quiz",
+    "progress over time": "Progress mo sa paglipas ng panahon",
+    "completed tasks": "Natapos na Tasks",
+    "tasks completed": "Natapos na tasks",
+    "goal updates": "Update sa Goal",
+    "best day": "Pinakaaktibong araw",
+    "most active day": "Pinakaaktibong araw",
+    "best week": "Pinakaaktibong linggo",
+    "accomplishments": "Mga Nagawa",
+    "theme": "Tema",
+    "light": "Maliwanag",
+    "dark": "Madilim",
+    "save preferences": "I-save ang preferences",
+    "save profile": "I-save ang profile",
+    "upload photo": "Mag-upload ng photo",
+    "remove photo": "Alisin ang photo",
+    "enable notifications": "I-on ang notifications",
+    "turn off notifications": "I-off ang notifications",
+    "turn off notifications on this device": "I-off ang notifications sa device na ito",
+    "send test notification": "Magpadala ng test notification",
+    "delete personal data": "Burahin ang personal data",
+    "delete account permanently": "Tuluyang burahin ang account",
+    "view all": "Tingnan lahat",
+    "refresh": "I-refresh",
+    "preferences saved.": "Na-save ang preferences.",
+    "profile updated.": "Na-update ang profile.",
+  };
+
+  const UPPERCASE_PRESERVED_KEYS = new Set([
+    "this week",
+    "your streak pet",
+    "selected day",
+    "reschedule task",
+    "milestones",
+  ]);
+
+  const ORIGINAL_TEXT_NODES = new WeakMap();
+  const IGNORED_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "CODE", "PRE", "TEXTAREA"]);
+  const SKIPPED_USER_SELECTOR = "#user-name, #pet-name, #pet-title, #profile-email, .task-item-title, .dashboard-task-link strong, .journal-detail-full-content, .ai-file-chip span";
+  let currentLanguage = localStorage.getItem("progressa_language") === "fil" ? "fil" : "en";
+  let isApplyingTranslations = false;
+  let translationObserver = null;
+
+  function translateCorePhrase(rawCore) {
+    if (!rawCore) return rawCore;
+    const normalized = rawCore.replace(/\u2019/g, "'").replace(/\s+/g, " ").trim();
+    if (!normalized) return rawCore;
+    const lower = normalized.toLowerCase();
+
+    if (Object.prototype.hasOwnProperty.call(FILIPINO_UI_MAP, lower)) {
+      const mapped = FILIPINO_UI_MAP[lower];
+      if (UPPERCASE_PRESERVED_KEYS.has(lower) && normalized === normalized.toUpperCase()) {
+        return mapped.toUpperCase();
+      }
+      return mapped;
+    }
+
+    let match = normalized.match(/^Overdue by (\d+) days?$/i);
+    if (match) return `Overdue nang ${match[1]} araw`;
+
+    match = normalized.match(/^Overdue by (\d+) hours?$/i);
+    if (match) return `Overdue nang ${match[1]} oras`;
+
+    match = normalized.match(/^Overdue by (\d+) minutes?$/i);
+    if (match) return `Overdue nang ${match[1]} minuto`;
+
+    match = normalized.match(/^(\d+)\s+selected$/i);
+    if (match) return `${match[1]} ang napili`;
+
+    match = normalized.match(/^(\d+)\s+days?\s+left$/i);
+    if (match) return `${match[1]} araw na lang`;
+
+    if (normalized.includes(" · ")) {
+      const parts = normalized.split(" · ");
+      let changed = false;
+      const translatedParts = parts.map((part) => {
+        const next = translateCorePhrase(part);
+        if (next !== part) changed = true;
+        return next;
+      });
+      if (changed) return translatedParts.join(" · ");
+    }
+
+    return rawCore;
+  }
+
+  function translateTextString(raw) {
+    const match = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!match) return raw;
+    const [, leading, core, trailing] = match;
+    const translated = translateCorePhrase(core);
+    if (translated === core) return raw;
+    return `${leading}${translated}${trailing}`;
+  }
+
+  function shouldSkipTextNode(node) {
+    const parent = node.parentElement;
+    if (!parent) return true;
+    if (IGNORED_TAGS.has(parent.tagName)) return true;
+    if (parent.closest("[data-no-i18n]")) return true;
+    if (parent.closest(SKIPPED_USER_SELECTOR)) return true;
+    return false;
+  }
+
+  function translateElementAttributes(element, lang) {
+    if (!element || element.nodeType !== 1 || IGNORED_TAGS.has(element.tagName)) return;
+    const attrs = [
+      ["placeholder", "i18nOrigPlaceholder"],
+      ["title", "i18nOrigTitle"],
+      ["aria-label", "i18nOrigAriaLabel"],
+    ];
+    for (const [attr, dataKey] of attrs) {
+      if (!element.hasAttribute(attr)) continue;
+      if (element.dataset[dataKey] === undefined) {
+        element.dataset[dataKey] = element.getAttribute(attr) || "";
+      }
+      const original = element.dataset[dataKey];
+      const nextValue = lang === "fil" ? translateTextString(original) : original;
+      if (element.getAttribute(attr) !== nextValue) {
+        element.setAttribute(attr, nextValue);
+      }
+    }
+  }
+
+  function translateSubtree(root, lang) {
+    if (!root) return;
+    isApplyingTranslations = true;
+    try {
+      if (root.nodeType === 1) {
+        translateElementAttributes(root, lang);
+        const elements = root.querySelectorAll("[placeholder], [title], [aria-label]");
+        for (const element of elements) {
+          translateElementAttributes(element, lang);
+        }
+      }
+
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let current = walker.nextNode();
+      while (current) {
+        if (!shouldSkipTextNode(current)) {
+          if (!ORIGINAL_TEXT_NODES.has(current)) {
+            ORIGINAL_TEXT_NODES.set(current, current.nodeValue || "");
+          }
+          const original = ORIGINAL_TEXT_NODES.get(current);
+          const nextValue = lang === "fil" ? translateTextString(original) : original;
+          if (current.nodeValue !== nextValue) {
+            current.nodeValue = nextValue;
+          }
+        }
+        current = walker.nextNode();
+      }
+    } finally {
+      isApplyingTranslations = false;
+    }
+  }
+
+  function applyProgressaLanguage(language) {
+    currentLanguage = language === "fil" ? "fil" : "en";
+    document.documentElement.lang = currentLanguage;
+    if (document.body) {
+      translateSubtree(document.body, currentLanguage);
+    }
+  }
+
+  function initLanguageObserver() {
+    if (translationObserver || !document.body) return;
+    translationObserver = new MutationObserver((mutations) => {
+      if (isApplyingTranslations || currentLanguage !== "fil") return;
+      isApplyingTranslations = true;
+      try {
+        for (const mutation of mutations) {
+          if (mutation.type === "characterData") {
+            const node = mutation.target;
+            if (!shouldSkipTextNode(node)) {
+              ORIGINAL_TEXT_NODES.set(node, node.nodeValue || "");
+              const nextValue = translateTextString(node.nodeValue || "");
+              if (node.nodeValue !== nextValue) {
+                node.nodeValue = nextValue;
+              }
+            }
+          } else if (mutation.type === "attributes" && mutation.target.nodeType === 1) {
+            const el = mutation.target;
+            const attrMap = {
+              placeholder: "i18nOrigPlaceholder",
+              title: "i18nOrigTitle",
+              "aria-label": "i18nOrigAriaLabel",
+            };
+            const dataKey = attrMap[mutation.attributeName];
+            if (dataKey) {
+              el.dataset[dataKey] = el.getAttribute(mutation.attributeName) || "";
+              const nextValue = translateTextString(el.dataset[dataKey]);
+              if (el.getAttribute(mutation.attributeName) !== nextValue) {
+                el.setAttribute(mutation.attributeName, nextValue);
+              }
+            }
+          } else if (mutation.type === "childList") {
+            for (const added of mutation.addedNodes) {
+              if (added.nodeType === 1) {
+                translateSubtree(added, currentLanguage);
+              } else if (added.nodeType === 3 && !shouldSkipTextNode(added)) {
+                ORIGINAL_TEXT_NODES.set(added, added.nodeValue || "");
+                const nextValue = translateTextString(added.nodeValue || "");
+                if (added.nodeValue !== nextValue) {
+                  added.nodeValue = nextValue;
+                }
+              }
+            }
+          }
+        }
+      } finally {
+        isApplyingTranslations = false;
+      }
+    });
+
+    translationObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["placeholder", "title", "aria-label"],
+    });
+  }
+
+  window.applyProgressaLanguage = applyProgressaLanguage;
+
   function createProfileMenu(button) {
     if (!button) return null;
 
@@ -419,6 +745,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
+    applyProgressaLanguage(localStorage.getItem("progressa_language") || document.documentElement.lang || "en");
+    initLanguageObserver();
     initMobileInputFocusGuard();
     initMobilePetPeek();
     const logoutButton = document.getElementById("logout-button");
@@ -442,8 +770,8 @@
           localStorage.setItem("progressa_theme", user.theme);
         }
         if (user.preferredLanguage) {
-          document.documentElement.lang = user.preferredLanguage;
           localStorage.setItem("progressa_language", user.preferredLanguage);
+          applyProgressaLanguage(user.preferredLanguage);
         }
         if (logoutButton) {
           const initial = (user.displayName || user.email || "P").trim().charAt(0).toUpperCase();
