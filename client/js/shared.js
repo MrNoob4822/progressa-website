@@ -221,40 +221,109 @@ function closeModal() {
   if (modal) modal.classList.remove("show");
 }
 
+function createPetFace(eyesTop, cheeksTop, beakTop) {
+  const face = document.createDocumentFragment();
+  const eyes = document.createElement("div");
+  eyes.className = "css-pet-eyes";
+  if (eyesTop) eyes.style.top = eyesTop;
+  const eyeL = document.createElement("span");
+  eyeL.className = "css-pet-eye";
+  const eyeR = document.createElement("span");
+  eyeR.className = "css-pet-eye";
+  eyes.append(eyeL, eyeR);
+
+  const cheeks = document.createElement("div");
+  cheeks.className = "css-pet-cheeks";
+  if (cheeksTop) cheeks.style.top = cheeksTop;
+  const cheekL = document.createElement("span");
+  cheekL.className = "css-pet-cheek";
+  const cheekR = document.createElement("span");
+  cheekR.className = "css-pet-cheek";
+  cheeks.append(cheekL, cheekR);
+
+  const beak = document.createElement("div");
+  beak.className = "css-pet-beak";
+  if (beakTop) beak.style.top = beakTop;
+
+  face.append(eyes, cheeks, beak);
+  return face;
+}
+
 function renderStreakPetVisual(container, pet) {
   if (!container) return;
-  const stage = Math.max(1, Number(pet?.stage) || 1);
-  const emoji = pet?.emoji || "🥚";
+  const stage = Math.min(5, Math.max(1, Number(pet?.stage) || 1));
   const stageName = pet?.stageName || "Streak pet";
-  const gifUrl = pet?.gifUrl || `/assets/streak/chick_stage${Math.min(4, stage)}.gif`;
 
   container.replaceChildren();
+  container.setAttribute("aria-label", stageName);
   container.dataset.petStage = String(stage);
+  container.classList.toggle("has-stage-blaze", stage === 4);
   container.classList.toggle("has-stage-fire", stage >= 5);
 
-  if (stage >= 5) {
-    const aura = document.createElement("span");
-    aura.className = "pet-fire-aura";
-    aura.setAttribute("aria-hidden", "true");
-    const flames = document.createElement("span");
-    flames.className = "pet-fire-flames";
-    flames.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 6; i += 1) {
-      flames.appendChild(document.createElement("i"));
+  const scene = document.createElement("div");
+  scene.className = `css-pet css-pet-stage-${stage}`;
+  scene.setAttribute("aria-hidden", "true");
+
+  if (stage === 1) {
+    const nest = document.createElement("div");
+    nest.className = "css-pet-nest";
+    const egg = document.createElement("div");
+    egg.className = "css-pet-egg";
+    const crack = document.createElement("div");
+    crack.className = "css-pet-crack";
+    egg.appendChild(crack);
+    scene.append(nest, egg);
+  } else if (stage === 2) {
+    const hatchling = document.createElement("div");
+    hatchling.className = "css-pet-hatchling";
+    const head = document.createElement("div");
+    head.className = "css-pet-hatchling-head";
+    head.appendChild(createPetFace("16px", "23px", "22px"));
+    const cup = document.createElement("div");
+    cup.className = "css-pet-shell-cup";
+    hatchling.append(head, cup);
+    scene.appendChild(hatchling);
+  } else {
+    if (stage >= 4) {
+      const aura = document.createElement("div");
+      aura.className = `css-pet-aura ${stage >= 5 ? "css-pet-aura-legend" : "css-pet-aura-blaze"}`;
+      scene.appendChild(aura);
     }
-    container.append(aura, flames);
+    if (stage >= 5) {
+      const embers = document.createElement("div");
+      embers.className = "css-pet-embers";
+      for (let i = 0; i < 4; i += 1) {
+        embers.appendChild(document.createElement("i"));
+      }
+      scene.appendChild(embers);
+    }
+
+    const chick = document.createElement("div");
+    chick.className = `css-pet-chick${stage === 4 ? " is-blaze" : stage >= 5 ? " is-legend" : ""}`;
+    if (stage >= 5) {
+      const crown = document.createElement("div");
+      crown.className = "css-pet-crown";
+      chick.appendChild(crown);
+    }
+    const tuft = document.createElement("div");
+    tuft.className = "css-pet-tuft";
+    const wingL = document.createElement("div");
+    wingL.className = "css-pet-wing is-left";
+    const wingR = document.createElement("div");
+    wingR.className = "css-pet-wing is-right";
+    const body = document.createElement("div");
+    body.className = "css-pet-body";
+    body.appendChild(createPetFace());
+    const feet = document.createElement("div");
+    feet.className = "css-pet-feet";
+    const footL = document.createElement("span");
+    footL.className = "css-pet-foot";
+    const footR = document.createElement("span");
+    footR.className = "css-pet-foot";
+    feet.append(footL, footR);
+    chick.append(tuft, wingL, wingR, body, feet);
+    scene.appendChild(chick);
   }
 
-  const img = document.createElement("img");
-  img.className = "streak-pet-gif";
-  img.src = gifUrl;
-  img.alt = stageName;
-  img.addEventListener("error", () => {
-    img.remove();
-    const fallback = document.createElement("span");
-    fallback.className = "pet-visual-fallback";
-    fallback.textContent = emoji;
-    container.appendChild(fallback);
-  });
-  container.appendChild(img);
+  container.appendChild(scene);
 }

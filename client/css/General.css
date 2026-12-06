@@ -3114,96 +3114,355 @@ dialog::backdrop {
   filter: drop-shadow(0 12px 12px rgb(115 23 28 / 14%));
 }
 
-.streak-pet-gif {
+.pet-visual.has-stage-blaze,
+.pet-stage-visual.has-stage-blaze {
+  background: radial-gradient(circle at 50% 62%, rgb(251 146 60 / 24%) 0%, rgb(239 68 68 / 12%) 54%, transparent 78%);
+}
+
+.pet-visual.has-stage-fire,
+.pet-stage-visual.has-stage-fire {
+  background: radial-gradient(circle at 52% 66%, rgb(255 120 32 / 26%) 0%, rgb(251 191 36 / 16%) 36%, rgb(34 211 238 / 18%) 64%, transparent 82%);
+}
+
+.css-pet {
   position: relative;
-  z-index: 2;
-  width: 78%;
-  max-width: 148px;
-  height: 78%;
-  max-height: 148px;
-  object-fit: contain;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
   pointer-events: none;
 }
 
-.pet-visual-fallback {
+.pet-stage-visual .css-pet {
+  transform: scale(1.32);
+}
+
+.css-pet-nest {
+  position: absolute;
+  bottom: 12px;
+  z-index: 0;
+  width: 72px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #d99b66, #8f5327);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 18%);
+}
+
+.css-pet-egg {
+  position: relative;
+  z-index: 1;
+  width: 58px;
+  height: 74px;
+  border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 34% 28%, #fffdf8 0%, #fde6c4 52%, #ebb983 100%);
+  box-shadow: inset -6px -8px 14px rgb(180 105 42 / 24%), 0 8px 16px rgb(115 23 28 / 15%);
+  transform-origin: 50% 85%;
+}
+
+.css-pet-egg::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 13px;
+  width: 10px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgb(219 138 74 / 28%);
+  transform: rotate(-18deg);
+}
+
+.css-pet-egg::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  right: 11px;
+  width: 8px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(219 138 74 / 26%);
+}
+
+.css-pet-crack {
+  position: absolute;
+  top: 26px;
+  left: 16px;
+  width: 26px;
+  height: 14px;
+  background: #8c4a1d;
+  clip-path: polygon(0 65%, 30% 10%, 58% 60%, 82% 15%, 100% 55%, 100% 80%, 82% 40%, 58% 85%, 30% 35%, 0 90%);
+}
+
+.css-pet-hatchling {
+  position: relative;
+  width: 64px;
+  height: 76px;
+}
+
+.css-pet-hatchling-head {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  width: 50px;
+  height: 44px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle at 35% 30%, #fff3a1, #facc15 62%, #eab308 100%);
+  box-shadow: inset -4px -4px 10px rgb(202 138 4 / 35%);
+}
+
+.css-pet-shell-cup {
+  position: absolute;
+  bottom: 4px;
+  left: 2px;
+  width: 60px;
+  height: 38px;
+  border-radius: 10% 10% 48% 48% / 15% 15% 85% 85%;
+  background: linear-gradient(180deg, #fffaf0 0%, #f5d8b2 100%);
+  box-shadow: inset -5px -6px 12px rgb(166 104 45 / 22%), 0 8px 14px rgb(0 0 0 / 15%);
+  clip-path: polygon(0 18%, 18% 0, 35% 20%, 52% 0, 70% 22%, 86% 2%, 100% 20%, 100% 100%, 0 100%);
+}
+
+.css-pet-chick {
   position: relative;
   z-index: 2;
-  line-height: 1;
+  width: 70px;
+  height: 74px;
 }
 
-.has-stage-fire {
-  background: radial-gradient(circle at 52% 66%, rgb(255 120 32 / 28%) 0%, rgb(251 191 36 / 18%) 36%, rgb(34 211 238 / 14%) 64%, transparent 82%);
-}
-
-.pet-fire-aura {
+.css-pet-body {
   position: absolute;
-  inset: 8%;
+  bottom: 6px;
+  left: 7px;
+  width: 56px;
+  height: 54px;
+  border-radius: 52% 52% 48% 48% / 58% 58% 42% 42%;
+  background: radial-gradient(circle at 36% 28%, #fff6ad 0%, #fde047 45%, #f59e0b 100%);
+  box-shadow: inset -5px -7px 12px rgb(180 83 9 / 28%), 0 8px 16px rgb(180 83 9 / 20%);
+}
+
+.css-pet-chick.is-blaze .css-pet-body {
+  background: radial-gradient(circle at 36% 28%, #fed7aa 0%, #fb923c 48%, #dc2626 100%);
+  box-shadow: inset -5px -7px 14px rgb(153 27 27 / 35%), 0 0 18px rgb(249 115 22 / 45%);
+}
+
+.css-pet-chick.is-legend .css-pet-body {
+  background: radial-gradient(circle at 36% 28%, #ecfeff 0%, #38bdf8 48%, #0284c7 100%);
+  box-shadow: inset -5px -7px 14px rgb(7 89 133 / 35%), 0 0 22px rgb(34 211 238 / 60%);
+}
+
+.css-pet-tuft {
+  position: absolute;
+  top: 5px;
+  left: 28px;
+  width: 14px;
+  height: 15px;
+  border-radius: 70% 0 70% 20%;
+  background: #f59e0b;
+  transform: rotate(-28deg);
+}
+
+.css-pet-chick.is-blaze .css-pet-tuft {
+  top: 1px;
+  width: 17px;
+  height: 19px;
+  background: linear-gradient(180deg, #fef08a, #ef4444);
+}
+
+.css-pet-chick.is-legend .css-pet-tuft {
+  top: 1px;
+  width: 18px;
+  height: 20px;
+  background: linear-gradient(180deg, #fef9c3, #22d3ee);
+}
+
+.css-pet-wing {
+  position: absolute;
+  top: 30px;
+  width: 16px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f59e0b;
+  transform-origin: 50% 20%;
+}
+
+.css-pet-wing.is-left { left: 1px; transform: rotate(16deg); }
+.css-pet-wing.is-right { right: 1px; transform: rotate(-16deg); }
+.css-pet-chick.is-blaze .css-pet-wing { background: #dc2626; }
+.css-pet-chick.is-legend .css-pet-wing { background: linear-gradient(180deg, #67e8f9, #0284c7); }
+
+.css-pet-eyes {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  display: flex;
+  width: 32px;
+  justify-content: space-between;
+  transform: translateX(-50%);
+}
+
+.css-pet-eye {
+  position: relative;
+  width: 7px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1c1917;
+}
+
+.css-pet-eye::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.css-pet-cheeks {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  display: flex;
+  width: 40px;
+  justify-content: space-between;
+  transform: translateX(-50%);
+}
+
+.css-pet-cheek {
+  width: 7px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(244 63 94 / 45%);
+}
+
+.css-pet-beak {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 10px;
+  height: 8px;
+  border-radius: 40% 40% 60% 60%;
+  background: linear-gradient(180deg, #fb923c, #ea580c);
+  transform: translateX(-50%);
+}
+
+.css-pet-feet {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  display: flex;
+  width: 26px;
+  justify-content: space-between;
+  transform: translateX(-50%);
+}
+
+.css-pet-foot {
+  width: 9px;
+  height: 5px;
+  border-radius: 999px;
+  background: #ea580c;
+}
+
+.css-pet-crown {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 24px;
+  height: 14px;
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  clip-path: polygon(0 100%, 10% 20%, 35% 65%, 50% 0, 65% 65%, 90% 20%, 100% 100%);
+  filter: drop-shadow(0 2px 5px rgb(250 204 21 / 70%));
+  transform: translateX(-50%);
+}
+
+.css-pet-aura {
+  position: absolute;
+  inset: 8px;
   z-index: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 62%, rgb(255 154 46 / 45%) 0%, rgb(249 115 22 / 28%) 42%, rgb(34 211 238 / 22%) 68%, transparent 78%);
   filter: blur(8px);
   pointer-events: none;
 }
 
-.pet-fire-flames {
+.css-pet-aura-blaze {
+  background: radial-gradient(circle, rgb(251 146 60 / 42%) 0%, rgb(239 68 68 / 22%) 58%, transparent 78%);
+}
+
+.css-pet-aura-legend {
+  background: radial-gradient(circle, rgb(34 211 238 / 50%) 0%, rgb(251 146 60 / 28%) 52%, transparent 78%);
+}
+
+.css-pet-embers {
   position: absolute;
   inset: 0;
   z-index: 3;
-  overflow: hidden;
   pointer-events: none;
 }
 
-.pet-fire-flames i {
+.css-pet-embers i {
   position: absolute;
-  bottom: 14%;
-  width: 12px;
-  height: 18px;
+  bottom: 14px;
+  width: 8px;
+  height: 12px;
   border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
-  background: radial-gradient(circle at 50% 70%, #fef08a 0%, #fb923c 55%, rgb(239 68 68 / 85%) 100%);
-  box-shadow: 0 0 10px rgb(251 146 60 / 65%);
+  background: radial-gradient(circle at 50% 70%, #fef9c3, #22d3ee 65%, #0284c7);
   opacity: 0.72;
 }
 
+.css-pet-embers i:nth-child(1) { left: 16%; animation-delay: 0s; }
+.css-pet-embers i:nth-child(2) { left: 32%; animation-delay: 0.45s; background: radial-gradient(circle at 50% 70%, #fef08a, #fb923c 65%, #ef4444); }
+.css-pet-embers i:nth-child(3) { left: 68%; animation-delay: 0.8s; }
+.css-pet-embers i:nth-child(4) { left: 82%; animation-delay: 1.2s; background: radial-gradient(circle at 50% 70%, #fef08a, #fb923c 65%, #ef4444); }
+
 @media (prefers-reduced-motion: no-preference) {
-  .pet-fire-aura {
-    animation: petFirePulse 2.4s ease-in-out infinite;
-  }
-
-  .pet-fire-flames i {
-    animation: petFlameRise 1.9s ease-in-out infinite;
-  }
+  .css-pet-egg { animation: cssPetEggWobble 2.8s ease-in-out infinite; }
+  .css-pet-hatchling { animation: cssPetBounce 2.2s ease-in-out infinite; }
+  .css-pet-chick { animation: cssPetHop 2s ease-in-out infinite; }
+  .css-pet-wing { animation: cssPetWingFlap 1.2s ease-in-out infinite; }
+  .css-pet-wing.is-right { animation-delay: 0.1s; }
+  .css-pet-eye { animation: cssPetBlink 3.8s infinite; }
+  .css-pet-aura-blaze { animation: cssPetAuraPulse 2.4s ease-in-out infinite; }
+  .css-pet-aura-legend { animation: cssPetAuraPulse 2s ease-in-out infinite; }
+  .css-pet-embers i { animation: cssPetEmberRise 1.8s ease-in-out infinite; }
 }
 
-.pet-fire-flames i:nth-child(1) { left: 18%; width: 10px; height: 16px; animation-delay: 0s; }
-.pet-fire-flames i:nth-child(2) { left: 32%; width: 13px; height: 20px; animation-delay: 0.35s; }
-.pet-fire-flames i:nth-child(3) { left: 48%; width: 11px; height: 17px; animation-delay: 0.75s; background: radial-gradient(circle at 50% 70%, #ecfeff 0%, #22d3ee 60%, rgb(14 165 233 / 85%) 100%); box-shadow: 0 0 10px rgb(34 211 238 / 65%); }
-.pet-fire-flames i:nth-child(4) { left: 64%; width: 12px; height: 19px; animation-delay: 0.2s; }
-.pet-fire-flames i:nth-child(5) { left: 78%; width: 9px; height: 15px; animation-delay: 0.9s; }
-.pet-fire-flames i:nth-child(6) { left: 26%; bottom: 26%; width: 8px; height: 13px; animation-delay: 1.2s; background: radial-gradient(circle at 50% 70%, #ecfeff 0%, #22d3ee 60%, rgb(14 165 233 / 85%) 100%); box-shadow: 0 0 8px rgb(34 211 238 / 60%); }
-
-@keyframes petFirePulse {
-  0%, 100% {
-    transform: scale(0.95);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.06);
-    opacity: 1;
-  }
+@keyframes cssPetEggWobble {
+  0%, 72%, 100% { transform: rotate(0deg); }
+  78% { transform: rotate(-6deg); }
+  84% { transform: rotate(6deg); }
+  90% { transform: rotate(-3deg); }
 }
 
-@keyframes petFlameRise {
-  0% {
-    transform: translateY(6px) scale(0.85);
-    opacity: 0.25;
-  }
-  45% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: translateY(-48px) scale(0.45);
-    opacity: 0;
-  }
+@keyframes cssPetBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes cssPetHop {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  45%, 55% { transform: translateY(-6px) scaleY(1.03); }
+}
+
+@keyframes cssPetWingFlap {
+  0%, 100% { transform: rotate(12deg); }
+  50% { transform: rotate(-16deg); }
+}
+
+@keyframes cssPetBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes cssPetAuraPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.78; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+@keyframes cssPetEmberRise {
+  0% { transform: translateY(4px) scale(0.8); opacity: 0.3; }
+  45% { opacity: 0.9; }
+  100% { transform: translateY(-56px) scale(0.4); opacity: 0; }
 }
 
 .today-card,
@@ -4722,10 +4981,9 @@ dialog::backdrop {
     font-size: 62px;
   }
 
-  .pet-visual .streak-pet-gif,
-  .pet-stage-visual .streak-pet-gif {
-    width: 84%;
-    height: 84%;
+  .pet-visual .css-pet,
+  .pet-stage-visual .css-pet {
+    transform: scale(0.82);
   }
 
   .pet-progress-track {

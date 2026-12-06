@@ -6,48 +6,48 @@
       stageName: "Cyan Ember",
       emoji: "🔥",
       colorTheme: "#22d3ee",
-      gifUrl: "/assets/streak/chick_stage4.gif",
-      staticImage: "/assets/streak/chick_stage4.gif",
+      gifUrl: null,
+      staticImage: null,
       statusText: "Blazing legend",
     },
     {
       minDays: 14,
       stage: 4,
-      stageName: "Electric Blaze",
+      stageName: "Blaze Chick",
       emoji: "🔥",
-      colorTheme: "#3b82f6",
-      gifUrl: "/assets/streak/chick_stage4.gif",
-      staticImage: "/assets/streak/chick_stage4.gif",
+      colorTheme: "#ef4444",
+      gifUrl: null,
+      staticImage: null,
       statusText: "Unstoppable fire",
     },
     {
       minDays: 7,
       stage: 3,
-      stageName: "Cosmic Violet",
-      emoji: "🔥",
-      colorTheme: "#c084fc",
-      gifUrl: "/assets/streak/chick_stage3.gif",
-      staticImage: "/assets/streak/chick_stage3.gif",
+      stageName: "Sunny Chick",
+      emoji: "🐥",
+      colorTheme: "#eab308",
+      gifUrl: null,
+      staticImage: null,
       statusText: "Blazing strong",
     },
     {
       minDays: 3,
       stage: 2,
-      stageName: "Wildfire",
-      emoji: "🔥",
+      stageName: "Hatchling",
+      emoji: "🐣",
       colorTheme: "#f97316",
-      gifUrl: "/assets/streak/chick_stage2.gif",
-      staticImage: "/assets/streak/chick_stage2.gif",
+      gifUrl: null,
+      staticImage: null,
       statusText: "Heating up",
     },
     {
       minDays: 0,
       stage: 1,
-      stageName: "Little Spark",
-      emoji: "✨",
-      colorTheme: "#eab308",
-      gifUrl: "/assets/streak/chick_stage1.gif",
-      staticImage: "/assets/streak/chick_stage1.gif",
+      stageName: "Mystery Egg",
+      emoji: "🥚",
+      colorTheme: "#d97706",
+      gifUrl: null,
+      staticImage: null,
       statusText: "Kindling",
     },
   ];
@@ -88,25 +88,15 @@
 
     const media = document.createElement("div");
     media.className = "streak-pet-media";
-
-    const img = document.createElement("img");
-    img.src = pet.gifUrl;
-    img.alt = pet.stageName;
-    img.className = "streak-pet-img";
-    img.addEventListener("error", function handleImgError() {
-      if (pet.staticImage && img.getAttribute("data-tried-static") !== "1") {
-        img.setAttribute("data-tried-static", "1");
-        img.src = pet.staticImage;
-        return;
-      }
-      img.remove();
+    if (typeof renderStreakPetVisual === "function") {
+      renderStreakPetVisual(media, pet);
+    } else {
       const fallback = document.createElement("span");
       fallback.className = "streak-pet-fallback";
       fallback.setAttribute("aria-hidden", "true");
       fallback.textContent = pet.emoji || "🔥";
       media.appendChild(fallback);
-    });
-    media.appendChild(img);
+    }
 
     const title = document.createElement("h3");
     title.className = "streak-pet-title";
