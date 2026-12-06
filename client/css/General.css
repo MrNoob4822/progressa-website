@@ -3107,31 +3107,38 @@ dialog::backdrop {
 .pet-visual {
   position: relative;
   display: grid;
-  overflow: hidden;
+  overflow: visible;
   place-items: center;
-  border-left: 1px solid #f1ecea;
   font-size: 94px;
   filter: drop-shadow(0 12px 12px rgb(115 23 28 / 14%));
 }
 
-:is(.pet-visual, .pet-stage-visual)[data-pet-stage="1"] {
-  background: linear-gradient(165deg, #fffbeb 0%, #fef3c7 52%, #fde68a 100%);
+:is(.pet-card, .pet-main-card)[data-pet-stage="1"] {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 52%, #fde68a 100%);
 }
 
-:is(.pet-visual, .pet-stage-visual)[data-pet-stage="2"] {
-  background: linear-gradient(165deg, #fff7ed 0%, #ffedd5 52%, #fed7aa 100%);
+:is(.pet-card, .pet-main-card)[data-pet-stage="2"] {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 52%, #fed7aa 100%);
 }
 
-:is(.pet-visual, .pet-stage-visual)[data-pet-stage="3"] {
-  background: linear-gradient(165deg, #fefce8 0%, #fef08a 52%, #fde047 100%);
+:is(.pet-card, .pet-main-card)[data-pet-stage="3"] {
+  background: linear-gradient(135deg, #fefce8 0%, #fef08a 52%, #fde047 100%);
 }
 
-:is(.pet-visual, .pet-stage-visual)[data-pet-stage="4"] {
-  background: linear-gradient(165deg, #fff1f2 0%, #fecdd3 44%, #fdba74 100%);
+:is(.pet-card, .pet-main-card)[data-pet-stage="4"] {
+  background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 44%, #fdba74 100%);
 }
 
-:is(.pet-visual, .pet-stage-visual)[data-pet-stage="5"] {
-  background: linear-gradient(165deg, #ecfeff 0%, #a5f3fc 44%, #fed7aa 100%);
+:is(.pet-card, .pet-main-card)[data-pet-stage="5"] {
+  background: linear-gradient(135deg, #ecfeff 0%, #a5f3fc 44%, #fed7aa 100%);
+}
+
+:is(.pet-card, .pet-main-card)[data-pet-stage] :is(.section-kicker, .pet-stage, .pet-main-copy > p, .pet-xp) {
+  color: rgb(28 20 20 / 70%);
+}
+
+:is(.pet-card, .pet-main-card)[data-pet-stage] .pet-progress-track {
+  background: rgb(28 20 20 / 12%);
 }
 
 .css-pet {
@@ -4145,9 +4152,8 @@ dialog::backdrop {
   display: grid;
   grid-column: 2;
   grid-row: 1;
-  overflow: hidden;
+  overflow: visible;
   place-items: center;
-  border-left: 1px solid #f1ecea;
   font-size: 125px;
   filter: drop-shadow(0 16px 14px rgb(115 23 28 / 15%));
 }
@@ -5698,29 +5704,32 @@ dialog::backdrop {
   color: var(--ink);
 }
 
-:root[data-theme="dark"] .pet-visual,
-:root[data-theme="dark"] .pet-stage-visual {
-  border-left-color: var(--line);
+:root[data-theme="dark"] :is(.pet-card, .pet-main-card)[data-pet-stage="1"] {
+  background: linear-gradient(135deg, #2d2518 0%, #3a2e19 52%, #473619 100%);
 }
 
-:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="1"] {
-  background: linear-gradient(165deg, #2d2518 0%, #3a2e19 52%, #473619 100%);
+:root[data-theme="dark"] :is(.pet-card, .pet-main-card)[data-pet-stage="2"] {
+  background: linear-gradient(135deg, #312119 0%, #3f271a 52%, #4d2e1b 100%);
 }
 
-:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="2"] {
-  background: linear-gradient(165deg, #312119 0%, #3f271a 52%, #4d2e1b 100%);
+:root[data-theme="dark"] :is(.pet-card, .pet-main-card)[data-pet-stage="3"] {
+  background: linear-gradient(135deg, #302b16 0%, #3f3616 52%, #4d4017 100%);
 }
 
-:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="3"] {
-  background: linear-gradient(165deg, #302b16 0%, #3f3616 52%, #4d4017 100%);
+:root[data-theme="dark"] :is(.pet-card, .pet-main-card)[data-pet-stage="4"] {
+  background: linear-gradient(135deg, #381d20 0%, #482124 44%, #4c2b1b 100%);
 }
 
-:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="4"] {
-  background: linear-gradient(165deg, #381d20 0%, #482124 44%, #4c2b1b 100%);
+:root[data-theme="dark"] :is(.pet-card, .pet-main-card)[data-pet-stage="5"] {
+  background: linear-gradient(135deg, #16333c 0%, #19424d 46%, #3c291d 100%);
 }
 
-:root[data-theme="dark"] :is(.pet-visual, .pet-stage-visual)[data-pet-stage="5"] {
-  background: linear-gradient(165deg, #16333c 0%, #19424d 46%, #3c291d 100%);
+:root[data-theme="dark"] :is(.pet-card, .pet-main-card)[data-pet-stage] :is(.section-kicker, .pet-stage, .pet-main-copy > p, .pet-xp) {
+  color: rgb(255 255 255 / 74%);
+}
+
+:root[data-theme="dark"] :is(.pet-card, .pet-main-card)[data-pet-stage] .pet-progress-track {
+  background: rgb(255 255 255 / 16%);
 }
 
 :root[data-theme="dark"] .calendar-day.outside-month {
@@ -6992,7 +7001,7 @@ dialog::backdrop {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 4px 0 4px 8px;
+    padding: 5px 10px 5px 8px;
     border: 1px solid var(--line);
     border-right: 0;
     border-radius: 999px 0 0 999px;
@@ -7058,7 +7067,7 @@ dialog::backdrop {
   .pet-peek-pill {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 6px;
     color: var(--ink);
     font-size: 11px;
     font-weight: 700;
@@ -7069,19 +7078,21 @@ dialog::backdrop {
 
   .pet-peek-avatar {
     position: relative;
-    display: grid;
-    width: 50px;
-    height: 40px;
-    margin: -8px -4px -4px 0;
-    place-items: center;
+    display: block;
+    width: 48px;
+    height: 44px;
     flex: 0 0 auto;
     overflow: visible;
-    filter: drop-shadow(-3px 4px 6px rgb(34 24 24 / 16%));
+    filter: drop-shadow(-2px 3px 5px rgb(34 24 24 / 16%));
   }
 
   .pet-peek-avatar .css-pet {
-    transform-origin: 78% 72%;
-    transform: translateX(8px) scale(0.5) rotate(-18deg);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -56px 0 0 -56px;
+    transform-origin: 50% 60%;
+    transform: scale(0.42) rotate(-10deg);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -7107,10 +7118,10 @@ dialog::backdrop {
 
   @keyframes pet-peek-tilt {
     0%, 100% {
-      transform: translateX(8px) scale(0.5) rotate(-18deg);
+      transform: translateY(0) scale(0.42) rotate(-8deg);
     }
     50% {
-      transform: translate(4px, -1px) scale(0.52) rotate(-25deg);
+      transform: translateY(-2px) scale(0.44) rotate(-14deg);
     }
   }
 }

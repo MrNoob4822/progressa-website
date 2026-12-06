@@ -661,6 +661,10 @@ function renderStreakPetVisual(container, pet) {
   container.replaceChildren();
   container.setAttribute("aria-label", stageName);
   container.dataset.petStage = String(stage);
+  const hostCard = container.closest(".pet-card, .pet-main-card");
+  if (hostCard) {
+    hostCard.dataset.petStage = String(stage);
+  }
   container.classList.toggle("has-stage-blaze", stage === 4);
   container.classList.toggle("has-stage-fire", stage >= 5);
 
