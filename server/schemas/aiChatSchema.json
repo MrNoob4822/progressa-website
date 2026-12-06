@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "response": {
+      "type": "string",
+      "description": "Concise response or brief intro when returning quiz questions."
+    },
+    "importantPoints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Optional bullet points when summarizing or clarifying key concepts."
+    },
+    "practiceQuiz": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "correctAnswer": { "type": "string" },
+          "explanation": { "type": "string" }
+        },
+        "required": ["question", "options", "correctAnswer", "explanation"]
+      },
+      "description": "Include interactive multiple-choice questions here whenever the student asks for more questions, a quiz, flashcards, or extra practice. Every correctAnswer must match one of the strings in options verbatim."
+    }
+  },
+  "required": ["response"]
+}

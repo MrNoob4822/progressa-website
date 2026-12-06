@@ -1,0 +1,118 @@
+{
+  "type": "object",
+  "properties": {
+    "response": {
+      "type": "string",
+      "description": "A non-empty friendly reply confirming the task action or answering the user."
+    },
+    "shouldCreateTask": {
+      "type": "boolean",
+      "description": "True when the user wants to create, add, schedule, or be reminded of a task; false for general chat or questions."
+    },
+    "needsClarification": {
+      "type": "boolean",
+      "description": "True when the user intends to create a task but has not provided enough detail to identify a specific action or target."
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Concise task title (max 200 characters)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional brief task details."
+        },
+        "categoryId": {
+          "type": "integer",
+          "description": "Matching category ID from the provided categories list."
+        },
+        "taskType": {
+          "type": "string",
+          "enum": ["one_time", "daily", "weekly", "progressive"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "moderate", "hard"]
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "Date in YYYY-MM-DD format if mentioned or implied."
+        },
+        "dueTime": {
+          "type": "string",
+          "description": "24-hour time in HH:MM format if a specific due or scheduled time is mentioned."
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Positive estimated duration in minutes if mentioned or helpful."
+        },
+        "repeatDays": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0, "maximum": 6 },
+          "description": "Selected weekdays for weekly tasks, where 0 is Sunday."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Optional YYYY-MM-DD start date."
+        },
+        "endDate": {
+          "type": "string",
+          "description": "Optional YYYY-MM-DD end or goal deadline."
+        },
+        "targetProgress": {
+          "type": "number",
+          "description": "Positive target amount for progressive goals."
+        },
+        "progressUnit": {
+          "type": "string",
+          "description": "Unit for progressive goals, such as PHP, hours, pages, or km."
+        },
+        "subtasks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional action steps to break down the task."
+        }
+      },
+      "required": ["title"]
+    },
+    "tasks": {
+      "type": "array",
+      "description": "Every distinct task explicitly requested in this message. Include all of them when more than one task is requested.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "description": "Concise task title (max 200 characters)." },
+          "description": { "type": "string", "description": "Optional brief task details." },
+          "categoryId": { "type": "integer", "description": "Matching category ID from the provided categories list." },
+          "taskType": { "type": "string", "enum": ["one_time", "daily", "weekly", "progressive"] },
+          "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+          "difficulty": { "type": "string", "enum": ["easy", "moderate", "hard"] },
+          "scheduledDate": { "type": "string", "description": "Date in YYYY-MM-DD format if mentioned or implied." },
+          "estimatedMinutes": { "type": "integer", "description": "Positive estimated duration in minutes if mentioned or helpful." },
+          "repeatDays": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0, "maximum": 6 },
+            "description": "Selected weekdays for weekly tasks, where 0 is Sunday."
+          },
+          "startDate": { "type": "string", "description": "Optional YYYY-MM-DD start date." },
+          "endDate": { "type": "string", "description": "Optional YYYY-MM-DD end or goal deadline." },
+          "targetProgress": { "type": "number", "description": "Positive target amount for progressive goals." },
+          "progressUnit": { "type": "string", "description": "Unit for progressive goals, such as PHP, hours, pages, or km." },
+          "subtasks": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional action steps to break down the task."
+          }
+        },
+        "required": ["title"]
+      }
+    }
+  },
+  "required": ["response", "shouldCreateTask", "needsClarification"]
+}

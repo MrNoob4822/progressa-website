@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chat &amp; Voice Test | Progressa</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #4338ca;
+      --primary-hover: #3730a3;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --focus: #0b57d0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      padding: 0.625rem 1rem;
+      border-radius: 0.5rem;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button, input, select, textarea, summary):focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    header.topbar {
+      background: var(--surface);
+      border-block-end: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .topbar-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .topbar-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: 0.75rem;
+      border-radius: 0.5rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .topbar-nav a:hover {
+      background: var(--surface-muted);
+    }
+
+    main {
+      max-width: 1080px;
+      margin-inline: auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+      padding: 1.25rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.35rem;
+      margin-block-end: 1rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    input[type="file"],
+    select,
+    textarea {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-block-size: 48px;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #64748b;
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+    }
+
+    textarea {
+      min-block-size: 96px;
+      resize: vertical;
+    }
+
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--danger);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg,
+    .field:has(:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback)) > .error-msg {
+      display: block;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-block-end: 0.85rem;
+      min-block-size: 44px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .checkbox-row label {
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      min-block-size: 48px;
+      min-inline-size: 48px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 0.5rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: #64748b;
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: var(--surface-muted);
+    }
+
+    button.danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    button.recording {
+      background: var(--danger);
+    }
+
+    .status-banner {
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 0.95rem;
+    }
+
+    .status-banner.ok {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .status-banner.err {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    .result-box {
+      margin-block-start: 1rem;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: var(--primary);
+    }
+
+    .badge.created {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .task-item {
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      background: var(--surface-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .task-meta {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-block-start: 0.25rem;
+    }
+
+    .subtask-list {
+      margin: 0.5rem 0 0;
+      padding-inline-start: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    pre {
+      margin: 0.5rem 0 0;
+      padding: 0.75rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      font-size: 0.8rem;
+    }
+
+    .split-auth {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .password-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+
+    .password-wrap input {
+      flex: 1;
+    }
+
+    @media (pointer: coarse) {
+      input[type="email"],
+      input[type="password"],
+      input[type="text"],
+      select,
+      button {
+        min-block-size: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="tasks.html">progressa.</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <ul>
+          <li><a href="tasks.html">Tasks</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="stats.html">Stats</a></li>
+          <li><a href="ai-test.html" aria-current="page">AI Test Lab</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div>
+      <h1 id="page-heading" tabindex="-1">AI Chat &amp; Voice Task Test Lab</h1>
+      <p class="subtitle">Test both the text chat endpoint and push-to-talk Gemini voice endpoint against your live Supabase database.</p>
+    </div>
+
+    <div id="live-announcer" class="visually-hidden" aria-live="polite"></div>
+    <div id="global-status" class="status-banner" role="status">Checking login status…</div>
+
+    <section class="card" aria-labelledby="auth-heading">
+      <h2 id="auth-heading">1. Login or Sign Up (Required for AI Task Saving)</h2>
+      <div class="split-auth">
+        <form id="login-form" aria-labelledby="login-legend">
+          <h3 id="login-legend">Log in with Password</h3>
+          <div class="field">
+            <label for="login-email">Email address <span aria-hidden="true">*</span></label>
+            <span id="login-email-hint" class="hint">Format: you@example.com</span>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              required
+              autocomplete="username"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-describedby="login-email-hint"
+              data-error="login-email-error"
+              placeholder="wamport02@gmail.com"
+            >
+            <div id="login-email-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter a valid email address like you@example.com.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password <span aria-hidden="true">*</span></label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                enterkeyhint="done"
+                data-error="login-password-error"
+              >
+              <button
+                type="button"
+                class="secondary toggle-pw"
+                data-target="login-password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >Show</button>
+            </div>
+            <div id="login-password-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter your password (at least 6 characters).
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="login-btn">Log in</button>
+            <button type="button" id="logout-btn" class="secondary">Log out</button>
+          </div>
+        </form>
+
+        <form id="register-form" aria-labelledby="register-legend">
+          <h3 id="register-legend">Create Account / Set Password</h3>
+          <div class="field">
+            <label for="register-name">Display name</label>
+            <input
+              type="text"
+              id="register-name"
+              name="displayName"
+              maxlength="100"
+              autocomplete="name"
+              enterkeyhint="next"
+              placeholder="Optional (defaults to email prefix)"
+            >
+          </div>
+
+          <div class="field">
+            <label for="register-email">Email address <span aria-hidden="true">*</span></label>
+            <span id="register-email-hint" class="hint">Format: you@example.com</span>
+            <input
+              type="email"
+              id="register-email"
+              name="email"
+              required
+              autocomplete="username"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-describedby="register-email-hint"
+              data-error="register-email-error"
+              placeholder="wamport02@gmail.com"
+            >
+            <div id="register-email-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Enter a valid email address like you@example.com.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="register-password">New password <span aria-hidden="true">*</span></label>
+            <span id="register-password-hint" class="hint">At least 6 characters</span>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="register-password"
+                name="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                enterkeyhint="done"
+                aria-describedby="register-password-hint"
+                data-error="register-password-error"
+              >
+              <button
+                type="button"
+                class="secondary toggle-pw"
+                data-target="register-password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >Show</button>
+            </div>
+            <div id="register-password-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Password must be at least 6 characters.
+            </div>
+          </div>
+
+          <button type="submit" id="register-btn">Create account</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="grid-two">
+      <section class="card" aria-labelledby="chat-heading">
+        <h2 id="chat-heading">2. Chat Version</h2>
+        <form id="chat-task-form" aria-labelledby="chat-heading">
+          <div class="field">
+            <label for="chat-input">Message to Progressa AI <span aria-hidden="true">*</span></label>
+            <span id="chat-hint" class="hint">Ask a question or ask it to add a task with priority, date, and steps.</span>
+            <textarea
+              id="chat-input"
+              name="userInput"
+              required
+              aria-describedby="chat-hint"
+              data-error="chat-error"
+              placeholder="Add a high priority task to review IT105 tomorrow for 45 minutes with 3 steps"
+            ></textarea>
+            <div id="chat-error" class="error-msg">
+              <span role="img" aria-label="Error">!</span> Please enter a message before sending.
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="chat-autosave" name="autoSave" checked>
+            <label for="chat-autosave">Auto-save created tasks to Supabase</label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="chat-submit-btn">Send chat message</button>
+            <button type="button" id="chat-reset-btn" class="secondary">Reset thread</button>
+          </div>
+        </form>
+
+        <div id="chat-result" class="result-box" hidden>
+          <div>
+            <span id="chat-badge" class="badge">Reply</span>
+          </div>
+          <p id="chat-reply-text" style="margin: 0;"></p>
+          <div id="chat-task-preview"></div>
+          <details>
+            <summary>View raw JSON response</summary>
+            <pre id="chat-raw-json"></pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="voice-heading">
+        <h2 id="voice-heading">3. Voice Version (Option 1)</h2>
+        <form id="voice-task-form" aria-labelledby="voice-heading">
+          <div class="field">
+            <span class="hint" id="mic-hint">Record from your microphone or upload an audio clip.</span>
+            <div class="actions">
+              <button type="button" id="record-btn" aria-pressed="false" aria-describedby="mic-hint">Start recording</button>
+              <span id="record-status" role="status">Idle</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="voice-file">Or choose an audio file</label>
+            <input type="file" id="voice-file" name="audioFile" accept="audio/*">
+          </div>
+
+          <div class="field">
+            <label for="voice-name">Gemini reply voice</label>
+            <select id="voice-name" name="voiceName">
+              <option value="Kore" selected>Kore</option>
+              <option value="Puck">Puck</option>
+              <option value="Charon">Charon</option>
+              <option value="Fenrir">Fenrir</option>
+              <option value="Aoede">Aoede</option>
+              <option value="Zephyr">Zephyr</option>
+            </select>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="voice-reply-toggle" name="voiceReply" checked>
+            <label for="voice-reply-toggle">Play Gemini spoken WAV reply</label>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="voice-autosave" name="autoSave" checked>
+            <label for="voice-autosave">Auto-save created tasks to Supabase</label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="voice-submit-btn">Send voice message</button>
+            <button type="button" id="voice-reset-btn" class="secondary">Reset thread</button>
+          </div>
+        </form>
+
+        <div id="voice-result" class="result-box" hidden>
+          <div>
+            <span id="voice-badge" class="badge">Voice Reply</span>
+          </div>
+          <audio id="voice-audio-player" controls aria-details="voice-transcript-details" hidden></audio>
+          <details id="voice-transcript-details" open>
+            <summary>Transcript &amp; AI Reply</summary>
+            <p id="voice-reply-text" style="margin: 0.5rem 0 0;"></p>
+          </details>
+          <div id="voice-task-preview"></div>
+          <details>
+            <summary>View raw JSON response</summary>
+            <pre id="voice-raw-json"></pre>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="saved-tasks-heading">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-block-end: 1rem;">
+        <h2 id="saved-tasks-heading" style="margin: 0;">4. Your Live Supabase Tasks</h2>
+        <button type="button" id="refresh-tasks-btn" class="secondary">Refresh tasks</button>
+      </div>
+      <ul id="saved-tasks-list" class="task-list"></ul>
+      <p id="saved-tasks-empty" class="hint">Log in above to view tasks saved in Supabase.</p>
+    </section>
+  </main>
+
+  <script src="js/fetch.js"></script>
+  <script src="js/ai-test.js"></script>
+</body>
+</html>

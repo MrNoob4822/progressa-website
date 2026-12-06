@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <title>AI Coach | Progressa (Test Lab)</title>
+  <link rel="stylesheet" href="css/General.css">
+  <style>
+    .ai-coach-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+      min-height: 620px;
+    }
+    @media (max-width: 820px) {
+      .ai-coach-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ai-history-panel {
+      background: var(--surface, #fff);
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 700px;
+    }
+    .ai-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .ai-history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--surface-soft, #fbf9f8);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ai-history-item:hover {
+      border-color: var(--line, #e8e4e2);
+      background: #fff;
+    }
+    .ai-history-item.is-active {
+      border-color: var(--red, #c62830);
+      background: var(--red-tint, #f9eded);
+    }
+    .ai-history-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .ai-history-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ai-history-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--muted, #716b69);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ai-history-del {
+      border: none;
+      background: transparent;
+      color: var(--muted, #716b69);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .ai-history-del:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .ai-file-bar {
+      background: var(--surface-soft, #fbf9f8);
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .ai-file-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-tool-btn {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line, #e8e4e2);
+      background: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ai-tool-btn:hover {
+      border-color: var(--red, #c62830);
+      background: var(--red-tint, #f9eded);
+    }
+    .ai-file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+    .ai-mode-options {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line, #e8e4e2);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .ai-mode-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .ai-rich-card {
+      background: var(--surface-soft, #fbf9f8);
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 4px;
+      font-size: 13px;
+    }
+    .ai-rich-card h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--red, #c62830);
+    }
+    .ai-rich-card ul {
+      margin: 4px 0 10px 18px;
+      padding: 0;
+    }
+    .ai-quiz-item {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line, #e8e4e2);
+    }
+    .ai-quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .ai-quiz-opt {
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line, #e8e4e2);
+      background: #fff;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .ai-quiz-opt.is-correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 600;
+    }
+    .ai-quiz-opt.is-wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    .ai-quiz-exp {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted, #716b69);
+    }
+  </style>
+  <script src="js/theme-init.js"></script>
+  <script src="js/auth-guard.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index_test.html" aria-label="Progressa home">
+        <img src="assets/progressa-logo.png" alt="" aria-hidden="true">
+        <span>progressa<span class="brand-period">.</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a href="index_test.html">Home</a>
+        <a href="tasks_test.html">Tasks</a>
+        <a href="journal_test.html">Journal</a>
+      </nav>
+      <span class="topbar-label">YOUR PERSONAL STUDY SPACE <span style="background:#fef2f2;color:#c62830;padding:2px 8px;border-radius:12px;font-weight:600;font-size:11px;border:1px solid #fecaca;margin-left:8px;">🧪 TEST LAB</span></span>
+      <button class="avatar" id="logout-button" type="button" aria-label="Sign out" title="Sign out">P</button>
+    </header>
+
+    <div class="workspace-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-create-wrap">
+          <button class="sidebar-create" id="sidebar-task-create-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sidebar-task-create-menu">
+            <span aria-hidden="true">+</span>
+            Create task
+          </button>
+          <div class="task-creation-menu" id="sidebar-task-create-menu" role="group" aria-label="Choose how to create a task" hidden>
+            <button type="button" data-create-mode="ai">Create with AI</button>
+            <button type="button" data-create-mode="manual">Own Creation</button>
+          </div>
+        </div>
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <a class="filter-option" href="index_test.html"><span class="filter-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+          <a class="filter-option" href="tasks_test.html"><span class="filter-icon all-icon" aria-hidden="true">▤</span><span>Tasks</span></a>
+          <a class="filter-option" href="calendar_test.html"><span class="filter-icon planned-icon" aria-hidden="true">◷</span><span>Calendar</span></a>
+          <a class="filter-option" href="journal_test.html"><span class="filter-icon journal-icon" aria-hidden="true">✎</span><span>Journal</span></a>
+          <a class="filter-option" href="pet_test.html"><span class="filter-icon" aria-hidden="true">🔥</span><span>Streak Pet</span></a>
+          <a class="filter-option is-current" href="ai_test.html" aria-current="page"><span class="filter-icon" aria-hidden="true">✦</span><span>AI Coach</span></a>
+          <a class="filter-option" href="stats_test.html"><span class="filter-icon" aria-hidden="true">↗</span><span>Stats</span></a>
+          <a class="filter-option" href="settings_test.html"><span class="filter-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="sidebar-note-mark" aria-hidden="true">✳</span>
+          <p>Small steps count.</p>
+          <span>Keep moving at your pace.</span>
+        </div>
+      </aside>
+
+      <section class="page-content task-chat-page" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE <span aria-hidden="true">/</span> AI COACH</p>
+            <h1 id="page-title">Personal AI & <span>Study Reviewer.</span></h1>
+            <p class="page-description">Chat freely, upload notes for summaries & quizzes, and revisit past sessions anytime.</p>
+          </div>
+        </div>
+
+        <div class="ai-coach-shell">
+          <aside class="ai-history-panel" aria-label="Conversation history">
+            <button class="primary-button" id="ai-new-chat-btn" type="button" style="width:100%;">+ New Chat / Review</button>
+            <div class="ai-history-list" id="ai-conversation-list">
+              <p class="task-chat-status">Loading conversations…</p>
+            </div>
+          </aside>
+
+          <section class="task-chat-panel" aria-label="AI conversation">
+            <div class="task-chat-toolbar">
+              <label class="field" for="chat-task-select">
+                <span>Task context (optional)</span>
+                <select id="chat-task-select">
+                  <option value="">General AI Chat (No task linked)</option>
+                </select>
+              </label>
+              <button class="secondary-button" id="refresh-chat-tasks" type="button">Refresh tasks</button>
+            </div>
+            <p class="task-chat-task-summary" id="chat-task-summary" aria-live="polite">
+              Ask anything, or attach a PDF/image to review & generate practice quizzes.
+            </p>
+            <p class="task-chat-status" id="task-chat-status" role="status" aria-live="polite"></p>
+
+            <div class="task-chat-messages" id="task-chat-messages" role="log" aria-live="polite" aria-relevant="additions" style="min-height:300px;max-height:430px;">
+              <p class="task-chat-message assistant">Hi! I’m your AI Coach. Chat with me about anything, or attach a study file below to get a summary and practice quiz.</p>
+            </div>
+
+            <div class="ai-file-bar">
+              <div class="ai-file-controls">
+                <label class="ai-tool-btn" for="ai-coach-file" style="margin:0;">
+                  <span>📎 Attach PDF / Image</span>
+                  <input id="ai-coach-file" type="file" accept="application/pdf,image/*" hidden>
+                </label>
+                <span class="ai-file-chip" id="ai-coach-file-chip" hidden>
+                  <span id="ai-coach-file-name"></span>
+                  <button type="button" id="ai-coach-file-clear" aria-label="Remove file" style="border:none;background:none;cursor:pointer;font-weight:bold;">×</button>
+                </span>
+              </div>
+              <div class="ai-mode-options" id="ai-coach-file-mode" hidden>
+                <strong>With attached file:</strong>
+                <label>
+                  <input type="radio" name="aiCoachFileMode" value="review-quiz" checked>
+                  <span>Study Reviewer (Summary + Practice Quizzes)</span>
+                </label>
+                <label>
+                  <input type="radio" name="aiCoachFileMode" value="review-summary">
+                  <span>Study Reviewer (Summary Only)</span>
+                </label>
+                <label>
+                  <input type="radio" name="aiCoachFileMode" value="chat">
+                  <span>Normal Chat with File</span>
+                </label>
+              </div>
+            </div>
+
+            <form class="task-chat-form" id="task-chat-form">
+              <label class="visually-hidden" for="task-chat-input">Your message</label>
+              <textarea id="task-chat-input" rows="2" maxlength="4000" placeholder="Ask anything or describe what you want to study…"></textarea>
+              <button class="primary-button" id="task-chat-send" type="submit">Send <span aria-hidden="true">→</span></button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="js/fetch.js?v=4"></script>
+  <script src="js/task-ai-voice.js"></script>
+  <script src="js/task-quick-create.js"></script>
+  <script src="js/ai_test.js?v=4"></script>
+</body>
+</html>

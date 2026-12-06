@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "recommendedDate": {
+      "type": "string",
+      "description": "Recommended date based on user free time and task difficulty in ISO 8601 format."
+    },
+    "reason": {
+      "type": "string",
+      "description": "Explanation of why this specific date was selected."
+    }
+  },
+  "required": [
+    "recommendedDate",
+    "reason"
+  ]
+}

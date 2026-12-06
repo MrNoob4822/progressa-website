@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <title>Home | Progressa</title>
+  <link rel="stylesheet" href="css/General.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/auth-guard.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Progressa home">
+        <img src="assets/progressa-logo.png" alt="" aria-hidden="true">
+        <span>progressa<span class="brand-period">.</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a class="is-current" href="index.html" aria-current="page">Home</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="journal.html">Journal</a>
+        <a href="stats.html">Stats</a>
+      </nav>
+      <span class="topbar-label">YOUR PERSONAL STUDY SPACE</span>
+      <button class="avatar" id="logout-button" type="button" aria-label="Open profile menu" title="Profile and account settings">P</button>
+    </header>
+
+    <div class="workspace-shell dashboard-workspace">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-create-wrap">
+          <button class="sidebar-create" id="sidebar-task-create-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sidebar-task-create-menu">
+            <span aria-hidden="true">+</span>
+            Create task
+          </button>
+          <div class="task-creation-menu" id="sidebar-task-create-menu" role="group" aria-label="Choose how to create a task" hidden>
+            <button type="button" data-create-mode="ai">Create with AI</button>
+            <button type="button" data-create-mode="manual">Own Creation</button>
+          </div>
+        </div>
+
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <a class="filter-option is-current" href="index.html" aria-current="page">
+            <span class="filter-icon" aria-hidden="true">⌂</span>
+            <span>Home</span>
+          </a>
+          <a class="filter-option" href="tasks.html">
+            <span class="filter-icon all-icon" aria-hidden="true">▤</span>
+            <span>Tasks</span>
+          </a>
+          <a class="filter-option" href="calendar.html">
+            <span class="filter-icon planned-icon" aria-hidden="true">◷</span>
+            <span>Calendar</span>
+          </a>
+          <a class="filter-option" href="journal.html">
+            <span class="filter-icon journal-icon" aria-hidden="true">✎</span>
+            <span>Journal</span>
+          </a>
+          <a class="filter-option" href="pet.html">
+            <span class="filter-icon" aria-hidden="true">🔥</span>
+            <span>Streak Pet</span>
+          </a>
+          <a class="filter-option" href="ai.html">
+            <span class="filter-icon" aria-hidden="true">✦</span>
+            <span>Reviewer</span>
+          </a>
+          <a class="filter-option" href="stats.html">
+            <span class="filter-icon" aria-hidden="true">↗</span>
+            <span>Stats</span>
+          </a>
+          <a class="filter-option" href="settings.html">
+            <span class="filter-icon" aria-hidden="true">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="sidebar-note-mark" aria-hidden="true">✳</span>
+          <p>Small steps count.</p>
+          <span>Keep moving at your pace.</span>
+        </div>
+      </aside>
+
+      <section class="page-content dashboard-content" aria-labelledby="dashboard-title">
+        <div class="page-heading dashboard-heading">
+          <div>
+            <p class="eyebrow" id="today-label">TODAY</p>
+            <h1 id="dashboard-title">Good morning<span id="user-name"></span>.</h1>
+            <p class="page-description" id="dashboard-subtitle">Here is what deserves your attention today.</p>
+          </div>
+          <div class="dashboard-heading-actions">
+            <button class="secondary-button task-voice-button dashboard-voice-button" id="dashboard-voice-task" type="button" aria-label="Voice to task with Gemini" aria-pressed="false" title="Voice to task with Gemini">
+              <svg class="gemini-sparkle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="gemini-voice-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4285f4" />
+                    <stop offset="50%" stop-color="#9b72cb" />
+                    <stop offset="100%" stop-color="#d96570" />
+                  </linearGradient>
+                </defs>
+                <path fill="url(#gemini-voice-grad)" d="M12 2C12 7.52 16.48 12 22 12C16.48 12 12 16.48 12 22C12 16.48 7.52 12 2 12C7.52 12 12 7.52 12 2Z" />
+              </svg>
+            </button>
+            <button class="primary-button" id="quick-create-task" type="button" aria-haspopup="true" aria-controls="sidebar-task-create-menu" aria-expanded="false">
+              <span class="button-plus" aria-hidden="true">+</span>
+              New task
+            </button>
+          </div>
+        </div>
+        <aside class="voice-task-toast" id="voice-task-toast" role="status" aria-live="polite" hidden></aside>
+
+        <section class="week-strip" aria-label="This week">
+          <div class="week-strip-heading">
+            <span>THIS WEEK</span>
+            <strong id="week-range"></strong>
+            <a class="week-strip-link" href="calendar.html">Calendar <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="week-days" id="week-days"></div>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="pet-card" aria-labelledby="pet-title">
+            <div class="pet-card-copy">
+              <p class="section-kicker">YOUR STREAK PET</p>
+              <h2 id="pet-title">Eggy</h2>
+              <div class="streak-count"><strong id="streak-count">0</strong><span>day streak</span></div>
+              <p class="pet-stage" id="pet-stage">Stage 1 of 5 · Mystery Egg</p>
+              <div class="pet-progress-track" aria-label="Streak progress">
+                <span id="pet-progress"></span>
+              </div>
+              <a href="pet.html">Meet your pet <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="pet-visual" id="pet-visual" aria-label="Streak pet">🥚</div>
+          </section>
+
+          <section class="today-card" aria-labelledby="today-task-title">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">YOUR FOCUS</span>
+                <h2 id="today-task-title">Today</h2>
+              </div>
+              <a class="section-link" href="tasks.html">View all</a>
+            </div>
+            <ul class="dashboard-task-list" id="today-task-list" aria-live="polite"></ul>
+          </section>
+
+          <section class="priority-card" aria-labelledby="priority-title">
+            <div class="section-heading">
+              <div>
+                <span class="section-kicker">NEEDS ATTENTION</span>
+                <h2 id="priority-title">Priority</h2>
+              </div>
+            </div>
+            <ul class="dashboard-task-list" id="priority-task-list" aria-live="polite"></ul>
+          </section>
+
+          <section class="chat-card" aria-labelledby="chat-title">
+            <div class="chat-heading">
+              <div>
+                <span class="chat-icon" aria-hidden="true">✦</span>
+                <div>
+                  <p class="section-kicker">STUDY REVIEWER</p>
+                  <h2 id="chat-title">Quick practice quiz</h2>
+                </div>
+              </div>
+              <a class="section-link" href="ai.html" aria-label="Open Study Reviewer">Open hub <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="study-drill-body" id="study-drill-body" aria-live="polite">
+              <p class="study-drill-empty">Loading your reviewer questions…</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/fetch.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/task-ai-voice.js"></script>
+  <script src="js/date-picker.js"></script>
+  <script src="js/time-picker.js"></script>
+  <script src="js/task-quick-create.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

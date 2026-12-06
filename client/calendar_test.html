@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <title>Calendar | Progressa (Test Lab)</title>
+  <link rel="stylesheet" href="css/General.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/auth-guard.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index_test.html" aria-label="Progressa home">
+        <img src="assets/progressa-logo.png" alt="" aria-hidden="true">
+        <span>progressa<span class="brand-period">.</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a href="index_test.html">Home</a>
+        <a href="tasks_test.html">Tasks</a>
+        <a class="is-current" href="calendar_test.html" aria-current="page">Calendar</a>
+        <a href="journal_test.html">Journal</a>
+        <a href="stats_test.html">Stats</a>
+      </nav>
+      <span class="topbar-label">YOUR PERSONAL STUDY SPACE <span style="background:#fef2f2;color:#c62830;padding:2px 8px;border-radius:12px;font-weight:600;font-size:11px;border:1px solid #fecaca;margin-left:8px;">🧪 TEST LAB</span></span>
+      <button class="avatar" id="logout-button" type="button" aria-label="Sign out" title="Sign out">P</button>
+    </header>
+
+    <div class="workspace-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-create-wrap">
+          <button class="sidebar-create" id="sidebar-task-create-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sidebar-task-create-menu">
+            <span aria-hidden="true">+</span>
+            Create task
+          </button>
+          <div class="task-creation-menu" id="sidebar-task-create-menu" role="group" aria-label="Choose how to create a task" hidden>
+            <button type="button" data-create-mode="ai">Create with AI</button>
+            <button type="button" data-create-mode="manual">Own Creation</button>
+          </div>
+        </div>
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <a class="filter-option" href="index_test.html"><span class="filter-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+          <a class="filter-option" href="tasks_test.html"><span class="filter-icon all-icon" aria-hidden="true">▤</span><span>Tasks</span></a>
+          <a class="filter-option is-current" href="calendar_test.html" aria-current="page"><span class="filter-icon planned-icon" aria-hidden="true">◷</span><span>Calendar</span></a>
+          <a class="filter-option" href="journal_test.html"><span class="filter-icon journal-icon" aria-hidden="true">✎</span><span>Journal</span></a>
+          <a class="filter-option" href="pet_test.html"><span class="filter-icon" aria-hidden="true">🔥</span><span>Streak Pet</span></a>
+          <a class="filter-option" href="ai_test.html"><span class="filter-icon" aria-hidden="true">✦</span><span>AI Coach</span></a>
+          <a class="filter-option" href="stats_test.html"><span class="filter-icon" aria-hidden="true">↗</span><span>Stats</span></a>
+          <a class="filter-option" href="settings_test.html"><span class="filter-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="sidebar-note-mark" aria-hidden="true">✳</span>
+          <p>Small steps count.</p>
+          <span>Keep moving at your pace.</span>
+        </div>
+      </aside>
+
+      <section class="page-content calendar-content" aria-labelledby="calendar-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE <span aria-hidden="true">/</span> CALENDAR</p>
+            <h1 id="calendar-title">Make room for <span>what matters.</span></h1>
+            <p class="page-description">See your plans, then choose the next clear step.</p>
+          </div>
+          <button class="primary-button" id="quick-create-task" type="button">
+            <span class="button-plus" aria-hidden="true">+</span>
+            Add task
+          </button>
+        </div>
+
+        <div class="calendar-layout">
+          <section class="calendar-card" aria-label="Monthly calendar">
+            <header class="calendar-header">
+              <button class="icon-button calendar-nav" id="previous-month" type="button" aria-label="Previous month">‹</button>
+              <h2 id="calendar-month"></h2>
+              <button class="icon-button calendar-nav" id="next-month" type="button" aria-label="Next month">›</button>
+            </header>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="calendar-grid" id="calendar-grid" role="grid"></div>
+          </section>
+
+          <aside class="calendar-agenda" aria-labelledby="agenda-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">SELECTED DAY</p>
+                <h2 id="agenda-title">Tasks</h2>
+              </div>
+              <button class="record-action" id="agenda-add-task" type="button">+ Add</button>
+            </div>
+            <p class="agenda-date" id="agenda-date"></p>
+            <ul class="agenda-list" id="agenda-list" aria-live="polite"></ul>
+
+            <form class="schedule-ai" id="schedule-ai-form">
+              <p class="section-kicker">RESCHEDULE TASK</p>
+              <label for="reschedule-task">Task to reschedule</label>
+              <select id="reschedule-task">
+                <option value="">Choose a task</option>
+              </select>
+              <div class="schedule-overview" id="schedule-overview" aria-live="polite"></div>
+              <label for="reschedule-date">New date (manual or AI)</label>
+              <div class="date-picker" data-date-picker>
+                <input class="date-picker-input" id="reschedule-date" type="text" placeholder="Choose a date" autocomplete="off" readonly aria-haspopup="dialog" aria-expanded="false">
+                <span class="date-picker-icon" aria-hidden="true">▦</span>
+              </div>
+              <label for="free-time">When are you free? <span class="optional-label">OPTIONAL FOR AI</span></label>
+              <input id="free-time" type="text" placeholder="e.g. Saturday afternoon">
+              <div class="schedule-ai-actions">
+                <button class="secondary-button" id="preview-manual-schedule" type="button">Preview date</button>
+                <button class="primary-button" id="ai-suggest-schedule" type="submit">AI suggest</button>
+              </div>
+              <div id="schedule-suggestion" aria-live="polite" hidden></div>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+  <script src="js/fetch.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/task-ai-voice.js"></script>
+  <script src="js/date-picker.js"></script>
+  <script src="js/task-quick-create.js"></script>
+  <script src="js/calendar_test.js"></script>
+</body>
+</html>

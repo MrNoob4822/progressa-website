@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "saveGuide": {
+      "type": "string",
+      "description": "your suggested saving guide."
+    }
+  },
+  "required": [
+    "saveGuide"
+  ]
+}

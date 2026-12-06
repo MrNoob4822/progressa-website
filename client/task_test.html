@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <title>Tasks (Test Lab) | Progressa</title>
+  <link rel="stylesheet" href="css/General.css">
+  <style>
+    .ai-tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ai-tool-btn {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line, #e8e4e2);
+      background: var(--surface-soft, #fbf9f8);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ai-tool-btn:hover:not(:disabled) {
+      border-color: var(--red, #c62830);
+      background: var(--red-tint, #f9eded);
+    }
+    .ai-tool-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .ai-study-bar {
+      background: var(--surface-soft, #fbf9f8);
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .ai-study-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+    .ai-review-mode {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line, #e8e4e2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ai-review-mode label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .ai-rich-card {
+      background: var(--surface-soft, #fbf9f8);
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    .ai-rich-card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--red, #c62830);
+    }
+    .ai-rich-card ul {
+      margin: 4px 0 8px 18px;
+      padding: 0;
+    }
+    .ai-quiz-item {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line, #e8e4e2);
+    }
+    .ai-quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .ai-quiz-opt {
+      text-align: left;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line, #e8e4e2);
+      background: #fff;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .ai-quiz-opt.is-correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
+      font-weight: 600;
+    }
+    .ai-quiz-opt.is-wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    .ai-quiz-exp {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted, #716b69);
+    }
+    .journal-ai-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--red-tint, #f9eded);
+      border-left: 3px solid var(--red, #c62830);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .journal-ai-box strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--red, #c62830);
+      margin-bottom: 3px;
+    }
+    .ai-reflect-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      margin: 6px 0 10px;
+      cursor: pointer;
+    }
+    .task-detail-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .task-detail-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .ai-details-launcher {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--surface-soft, #fbf9f8);
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 12px;
+    }
+    .ai-details-launcher h3 {
+      margin: 0 0 6px;
+    }
+    .ai-details-launcher-desc {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted, #716b69);
+    }
+  </style>
+  <script src="js/theme-init.js"></script>
+  <script src="js/auth-guard.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index_test.html" aria-label="Progressa home">
+        <img src="assets/progressa-logo.png" alt="" aria-hidden="true">
+        <span>progressa<span class="brand-period">.</span></span>
+      </a>
+        <nav class="topbar-nav" aria-label="Main navigation">
+          <a class="is-current" href="task_test.html" aria-current="page">Tasks (Test Lab)</a>
+          <a href="journal_test.html">Journal</a>
+        </nav>
+        <span class="topbar-label">YOUR PERSONAL STUDY SPACE <span style="background:#fef2f2;color:#c62830;padding:2px 8px;border-radius:12px;font-weight:600;font-size:11px;border:1px solid #fecaca;margin-left:8px;">🧪 TEST LAB</span></span>
+        <button class="avatar" id="logout-button" type="button" aria-label="Sign out" title="Sign out">P</button>
+    </header>
+
+    <div class="workspace-shell">
+      <aside class="sidebar" id="task-sidebar" aria-label="Task filters">
+        <div class="sidebar-create-wrap">
+          <button class="sidebar-create" id="task-creation-menu-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="task-creation-menu">
+            <span aria-hidden="true">+</span>
+            Create task
+          </button>
+          <div class="task-creation-menu" id="task-creation-menu" role="group" aria-label="Choose how to create a task" hidden>
+            <button type="button" data-create-mode="ai">Create with AI</button>
+            <button type="button" data-create-mode="manual">Own Creation</button>
+          </div>
+        </div>
+
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <a class="filter-option" href="index_test.html">
+            <span class="filter-icon" aria-hidden="true">⌂</span>
+            <span>Home</span>
+          </a>
+          <a class="filter-option is-current" href="tasks_test.html" aria-current="page">
+            <span class="filter-icon all-icon" aria-hidden="true">▤</span>
+            <span>Tasks</span>
+          </a>
+          <a class="filter-option" href="calendar_test.html">
+            <span class="filter-icon planned-icon" aria-hidden="true">◷</span>
+            <span>Calendar</span>
+          </a>
+          <a class="filter-option" href="journal_test.html">
+            <span class="filter-icon journal-icon" aria-hidden="true">✎</span>
+            <span>Journal</span>
+          </a>
+          <a class="filter-option" href="pet_test.html">
+            <span class="filter-icon" aria-hidden="true">🔥</span>
+            <span>Streak Pet</span>
+          </a>
+          <a class="filter-option" href="ai_test.html">
+            <span class="filter-icon" aria-hidden="true">✦</span>
+            <span>AI Coach</span>
+          </a>
+          <a class="filter-option" href="stats_test.html">
+            <span class="filter-icon" aria-hidden="true">↗</span>
+            <span>Stats</span>
+          </a>
+          <a class="filter-option" href="settings_test.html">
+            <span class="filter-icon" aria-hidden="true">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <p class="sidebar-label">MY WORK</p>
+        <nav class="filter-nav" aria-label="Filter tasks">
+          <button class="filter-option is-active" type="button" data-filter="all" aria-pressed="true">
+            <span class="filter-icon all-icon" aria-hidden="true">▤</span>
+            <span>All tasks</span>
+            <span class="filter-count" id="all-task-count">0</span>
+          </button>
+          <button class="filter-option" type="button" data-filter="planned" aria-pressed="false">
+            <span class="filter-icon planned-icon" aria-hidden="true">◷</span>
+            <span>Planned</span>
+          </button>
+        </nav>
+
+        <p class="sidebar-label category-label">CATEGORIES</p>
+        <nav class="filter-nav category-nav" aria-label="Filter by category">
+          <button class="filter-option" type="button" data-filter="Education" aria-pressed="false">
+            <span class="category-dot dot-education" aria-hidden="true"></span>
+            <span>Education</span>
+          </button>
+          <button class="filter-option" type="button" data-filter="Personal" aria-pressed="false">
+            <span class="category-dot dot-personal" aria-hidden="true"></span>
+            <span>Personal</span>
+          </button>
+          <button class="filter-option" type="button" data-filter="Fitness" aria-pressed="false">
+            <span class="category-dot dot-fitness" aria-hidden="true"></span>
+            <span>Fitness</span>
+          </button>
+          <button class="filter-option" type="button" data-filter="Daily Routine" aria-pressed="false">
+            <span class="category-dot dot-routine" aria-hidden="true"></span>
+            <span>Daily Routine</span>
+          </button>
+          <button class="filter-option" type="button" data-filter="Savings" aria-pressed="false">
+            <span class="category-dot dot-savings" aria-hidden="true"></span>
+            <span>Savings</span>
+          </button>
+          <button class="filter-option" type="button" data-filter="Other" aria-pressed="false">
+            <span class="category-dot dot-other" aria-hidden="true"></span>
+            <span>Other</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="sidebar-note-mark" aria-hidden="true">✳</span>
+          <p>Small steps count.</p>
+          <span>Keep moving at your pace.</span>
+        </div>
+      </aside>
+
+      <section class="page-content" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE <span aria-hidden="true">/</span> MY TASKS</p>
+            <h1 id="page-title">Good things take <span>steps.</span></h1>
+            <p class="page-description" id="task-subtitle">Keep the next one clear. The rest can wait.</p>
+          </div>
+          <button class="primary-button" id="open-task-modal" type="button">
+            <span class="button-plus" aria-hidden="true">+</span>
+            New task
+          </button>
+        </div>
+
+        <div class="task-summary-pills" aria-label="Deadline summary">
+          <button class="task-summary-pill is-overdue" type="button" data-section-target="overdue">
+            <strong id="summary-overdue-count">0</strong><span>overdue</span>
+          </button>
+          <button class="task-summary-pill is-today" type="button" data-section-target="today">
+            <strong id="summary-today-count">0</strong><span>due today</span>
+          </button>
+          <button class="task-summary-pill is-week" type="button" data-section-target="this-week">
+            <strong id="summary-week-count">0</strong><span>this week</span>
+          </button>
+        </div>
+
+        <section class="task-board" aria-labelledby="task-list-title">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">YOUR PLAN, IN ONE PLACE</span>
+              <h2 id="task-list-title">Tasks by deadline</h2>
+            </div>
+            <span class="task-count" id="task-count">0 tasks</span>
+          </div>
+          <div class="record-toolbar task-toolbar" aria-label="Task list controls">
+            <label class="sort-control" for="task-sort">
+              <span>Sort by</span>
+              <select id="task-sort" name="taskSort">
+                <option value="due-date">Due date</option>
+                <option value="priority">Priority</option>
+                <option value="title">Title</option>
+                <option value="created-date">Date added</option>
+              </select>
+            </label>
+            <div class="selection-controls">
+              <label class="select-all-control" for="select-all-tasks">
+                <input id="select-all-tasks" type="checkbox" disabled>
+                <span>Select all</span>
+              </label>
+              <span class="selection-count" aria-live="polite">0 selected</span>
+              <button class="record-action record-delete bulk-delete" type="button" disabled>Delete selected</button>
+            </div>
+          </div>
+          <div class="task-list" id="task-list" aria-live="polite">
+            <div class="empty-state" id="empty-state">
+              <span class="empty-icon" aria-hidden="true">+</span>
+              <span class="empty-title">Nothing due. Add your first task.</span>
+              <span class="empty-description">Your next task can start small. Add it here when you're ready.</span>
+              <button class="empty-action" id="empty-create-task" type="button">New task <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <p class="save-notice" id="save-notice" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <template id="task-item-template">
+    <article class="task-item" data-id="">
+      <span class="task-urgency-bar" aria-hidden="true"></span>
+      <label class="task-complete-control">
+        <input class="task-complete-checkbox" type="checkbox">
+        <span class="task-checkmark" aria-hidden="true"></span>
+        <span class="visually-hidden">Mark task complete</span>
+      </label>
+      <div class="task-item-main">
+        <div class="task-title-row">
+          <button class="task-item-title" type="button" data-action="open"></button>
+          <span class="priority-badge"></span>
+        </div>
+        <span class="task-item-details"></span>
+        <span class="task-step-progress" hidden>
+          <span class="task-progress-track"><span class="task-progress-fill"></span></span>
+          <span class="task-step-count"></span>
+        </span>
+      </div>
+      <div class="task-card-side">
+        <div class="task-deadline">
+          <span class="deadline-chip">
+            <span class="deadline-symbol" aria-hidden="true"></span>
+            <span class="deadline-text"></span>
+          </span>
+          <time class="relative-time"></time>
+        </div>
+        <a class="task-start" href="ai_test.html" data-action="start">Start</a>
+      </div>
+      <details class="task-overflow">
+        <summary aria-label="More task actions"><span aria-hidden="true">⋯</span></summary>
+        <div class="task-overflow-menu">
+          <label class="task-select-action">
+            <input class="record-checkbox" type="checkbox" name="selectedTaskIds" value="">
+            <span>Select for bulk actions</span>
+          </label>
+          <button class="record-action" type="button" data-action="edit">Edit</button>
+          <button class="record-action record-delete" type="button" data-action="delete">Delete</button>
+        </div>
+      </details>
+    </article>
+  </template>
+
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <form class="task-form" id="task-form" method="post">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">A LITTLE PROGRESS GOES A LONG WAY</p>
+          <h2 id="dialog-title">Create a task</h2>
+          <p class="dialog-description" id="dialog-description">Give your next step a name. You can fill in the rest whenever you're ready.</p>
+        </div>
+        <button class="icon-button" id="close-task-modal" type="button" aria-label="Close dialog">×</button>
+      </div>
+
+      <div class="form-fields">
+        <div class="field" id="task-ai-field" hidden>
+          <label for="task-ai-prompt">Plan this task with AI</label>
+          <div class="task-ai-assist">
+            <div class="task-ai-messages" id="task-ai-messages" role="log" aria-live="polite" aria-relevant="additions">
+              <p class="task-ai-message assistant">Tell me what you need to do. I’ll ask for more detail if I need it, or save the task for you.</p>
+            </div>
+            <div class="task-ai-compose">
+              <textarea id="task-ai-prompt" rows="2" maxlength="2000" placeholder="Describe what you need to do, or ask for help breaking it into steps..."></textarea>
+              <div class="task-ai-actions">
+                <button class="secondary-button task-voice-button" id="record-task-audio" type="button" aria-label="Record a task request" aria-pressed="false" title="Record a task request">
+                  <svg class="task-voice-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3Z"></path>
+                    <path d="M19 11a7 7 0 0 1-14 0M12 18v4m-4 0h8"></path>
+                  </svg>
+                </button>
+                <button class="secondary-button" id="generate-task-with-ai" type="button">Send <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="task-manual-fields" class="task-manual-fields">
+          <div class="field">
+            <label for="task-type">Task type <span class="required-mark" aria-hidden="true">*</span></label>
+            <select id="task-type" name="taskType">
+              <option value="one_time">One time</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="progressive">Progressive / Goal</option>
+            </select>
+          </div>
+
+          <div class="weekly-picker" id="weekly-picker" hidden>
+            <div class="weekly-picker-label">Repeat on <span class="required-mark" aria-hidden="true">*</span></div>
+            <div class="weekday-buttons" id="weekday-buttons" role="group" aria-label="Repeat weekdays"></div>
+            <p class="field-error" id="weekly-error" hidden>Pick at least one day</p>
+          </div>
+
+          <div class="field" id="title-field">
+            <label id="task-title-label" for="task-title">Task name <span class="required-mark" aria-hidden="true">*</span></label>
+            <input id="task-title" name="title" type="text" maxlength="200" placeholder="e.g. Review biology notes" autocomplete="off" required autofocus>
+          </div>
+
+          <div class="field" id="description-field">
+            <label for="task-description">Description <span class="optional-label">OPTIONAL</span></label>
+            <textarea id="task-description" name="description" maxlength="4000" rows="3" placeholder="Add a few details to help you get started..."></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="task-category">Category</label>
+              <select id="task-category" name="category">
+                <option value="">No category</option>
+              </select>
+              <button class="text-button" id="show-new-category" type="button">+ New category</button>
+              <div class="inline-category" id="inline-category" hidden>
+                <input id="new-category-name" type="text" maxlength="80" placeholder="Category name">
+                <button class="secondary-button" id="create-category-inline" type="button">Add</button>
+              </div>
+            </div>
+            <div class="field" id="priority-field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row" id="schedule-fields">
+            <div class="field" id="due-date-field">
+              <label for="task-due">Due date and time <span class="optional-label">OPTIONAL</span></label>
+              <input id="task-due" name="dueAt" type="datetime-local">
+            </div>
+            <div class="field" id="start-date-field" hidden>
+              <label for="task-start-date">Start date <span class="required-mark" aria-hidden="true">*</span></label>
+              <input id="task-start-date" type="date">
+            </div>
+            <div class="field" id="end-date-field" hidden>
+              <label for="task-end-date">End date <span class="optional-label">OPTIONAL</span></label>
+              <input id="task-end-date" type="date">
+            </div>
+          </div>
+
+          <div class="field-row" id="time-reminder-fields">
+            <div class="field" id="optional-time-field" hidden>
+              <label for="task-time">Time <span class="optional-label">OPTIONAL</span></label>
+              <input id="task-time" type="time">
+            </div>
+            <div class="field">
+              <label for="task-reminder">Reminder</label>
+              <select id="task-reminder">
+                <option value="0">None</option>
+                <option value="at_time">At time</option>
+                <option value="10">10 minutes before</option>
+                <option value="60">1 hour before</option>
+                <option value="1440">1 day before</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="estimate-field">
+            <label for="task-estimate">Estimated duration <span class="optional-label">OPTIONAL</span></label>
+            <div class="input-with-suffix">
+              <input id="task-estimate" name="estimatedMinutes" type="number" min="1" step="1" inputmode="numeric" placeholder="30">
+              <span>minutes</span>
+            </div>
+          </div>
+
+          <div id="progressive-fields" hidden>
+            <div class="field-row">
+              <div class="field">
+                <label for="goal-target">Target amount <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="goal-target" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="5000">
+              </div>
+              <div class="field">
+                <label for="goal-unit">Unit</label>
+                <select id="goal-unit">
+                  <option value="₱">₱ (money)</option>
+                  <option value="hours">Hours</option>
+                  <option value="pages">Pages</option>
+                  <option value="km">Kilometres</option>
+                  <option value="custom">Custom</option>
+                </select>
+                <input id="goal-custom-unit" type="text" maxlength="20" placeholder="Custom unit" hidden>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="goal-days">Duration</label>
+                <div class="input-with-suffix">
+                  <input id="goal-days" type="number" min="1" step="1" inputmode="numeric" value="10">
+                  <span>days</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="goal-deadline">End date</label>
+                <input id="goal-deadline" type="date">
+              </div>
+            </div>
+            <p class="goal-hint" id="goal-hint">Set a target and deadline.</p>
+          </div>
+
+          <div class="field" id="steps-field">
+            <div class="steps-heading">
+              <label for="task-step-input">Subtasks / steps <span class="optional-label">OPTIONAL</span></label>
+            </div>
+            <div class="step-compose">
+              <input id="task-step-input" type="text" maxlength="200" placeholder="Add a step">
+              <button class="secondary-button" id="add-task-step" type="button">Add</button>
+            </div>
+            <div class="step-list" id="task-step-list"></div>
+          </div>
+          <textarea id="task-subtasks" name="subtasks" hidden></textarea>
+          <p class="field-error" id="form-error" role="alert" hidden></p>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <p><span class="required-mark" aria-hidden="true">*</span> Required</p>
+        <div class="footer-actions">
+          <button class="secondary-button" id="cancel-task-edit" type="button" hidden>Stop editing</button>
+          <button class="secondary-button" id="cancel-task-modal" type="button">Cancel</button>
+          <button class="primary-button" id="save-task-button" type="submit">Add task <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="task-dialog task-detail-dialog" id="task-detail-dialog" aria-labelledby="task-detail-title">
+    <div class="task-detail-shell">
+      <header class="task-detail-header">
+        <div>
+          <p class="eyebrow">YOUR TASK</p>
+          <h2 id="task-detail-title">Task details</h2>
+          <p class="task-detail-meta" id="task-detail-meta"></p>
+        </div>
+        <button class="icon-button" id="close-task-details" type="button" aria-label="Close task details">×</button>
+      </header>
+
+      <div class="task-detail-tabs" role="tablist" aria-label="Task detail sections">
+        <button type="button" role="tab" aria-selected="true" data-detail-tab="details">Details</button>
+        <button type="button" role="tab" aria-selected="false" data-detail-tab="journal">Journal</button>
+        <button type="button" role="tab" aria-selected="false" data-detail-tab="chat" id="task-detail-chat-tab" hidden>AI Chat</button>
+      </div>
+
+      <div class="task-detail-content">
+        <section class="task-detail-tab-panel" data-detail-panel="details">
+          <div class="progressive-detail" id="progressive-detail" hidden>
+            <div class="goal-progress-heading">
+              <strong id="goal-progress-percent">0%</strong>
+              <span id="goal-progress-current">0 / 0</span>
+            </div>
+            <div class="goal-progress-track" id="goal-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="goal-progress-fill"></span>
+            </div>
+            <p class="goal-progress-summary" id="goal-progress-summary"></p>
+            <form class="goal-add-form" id="goal-add-form">
+              <label for="goal-progress-input">Add progress</label>
+              <div>
+                <input id="goal-progress-input" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00">
+                <button class="primary-button" type="submit">Add</button>
+              </div>
+              <p class="field-error" id="goal-progress-error" hidden></p>
+            </form>
+            <div class="goal-history">
+              <h3>Contribution history</h3>
+              <div id="goal-history-list"></div>
+            </div>
+            <div class="goal-celebration" id="goal-celebration" hidden>Goal reached! 🎉</div>
+          </div>
+
+          <section class="task-detail-section">
+            <h3>Description</h3>
+            <p id="task-detail-description"></p>
+          </section>
+          <section class="task-detail-section">
+            <h3>Schedule</h3>
+            <p id="task-detail-deadline"></p>
+          </section>
+          <section class="task-detail-section">
+            <h3>Steps</h3>
+            <div class="task-detail-steps" id="task-detail-steps"></div>
+          </section>
+
+          <section class="task-detail-section ai-details-launcher" id="ai-details-launcher">
+            <h3 id="ai-launcher-title">AI Assistant</h3>
+            <p class="ai-details-launcher-desc" id="ai-launcher-desc"></p>
+            <div class="ai-study-bar" id="ai-study-bar" hidden>
+              <div class="ai-study-controls">
+                <label class="ai-tool-btn" for="ai-study-file" style="margin:0;">
+                  <span>📎 Attach PDF/Image for Reviewer</span>
+                  <input id="ai-study-file" type="file" accept="application/pdf,image/*" hidden>
+                </label>
+                <span class="ai-file-chip" id="ai-file-chip" hidden>
+                  <span id="ai-file-name"></span>
+                  <button type="button" id="ai-file-clear" aria-label="Remove file" style="border:none;background:none;cursor:pointer;font-weight:bold;">×</button>
+                </span>
+              </div>
+              <div class="ai-review-mode" id="ai-review-mode" hidden>
+                <strong>File attached — choose output:</strong>
+                <label>
+                  <input type="radio" name="aiReviewPref" value="quiz" checked>
+                  <span>Summary + Practice Quizzes</span>
+                </label>
+                <label>
+                  <input type="radio" name="aiReviewPref" value="summary">
+                  <span>Summary & Key Points</span>
+                </label>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button class="secondary-button" id="ai-primary-action-btn" type="button">Get AI Help</button>
+              <a class="primary-button" id="ai-open-coach-btn" href="ai_test.html" style="text-decoration:none;" hidden>Open Reviewer in AI Coach →</a>
+            </div>
+          </section>
+        </section>
+
+        <section class="task-detail-tab-panel" data-detail-panel="journal" hidden>
+          <h3>Task journal</h3>
+          <div class="task-journal-list" id="task-journal-list" aria-live="polite"></div>
+          <p class="task-detail-status" id="task-journal-status" role="status" aria-live="polite"></p>
+          <form class="task-detail-journal-form" id="task-journal-form">
+            <label for="task-journal-content">Add a note about this task</label>
+            <textarea id="task-journal-content" rows="3" maxlength="10000" placeholder="Write a quick reflection or progress note..." required></textarea>
+            <label class="ai-reflect-toggle">
+              <input id="task-journal-ai-toggle" type="checkbox" checked>
+              <span>Get AI reflection coach feedback</span>
+            </label>
+            <button class="secondary-button" id="save-task-journal" type="submit">Add journal entry</button>
+          </form>
+        </section>
+
+        <section class="task-detail-tab-panel" data-detail-panel="chat" hidden>
+          <h3>Saved AI Guide</h3>
+          <p class="task-ai-hint">Your saved one-time guide for this task.</p>
+          <div class="task-chat-messages task-detail-chat-messages" id="task-detail-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <p class="task-detail-status" id="task-detail-chat-status" role="status" aria-live="polite"></p>
+          <form class="task-chat-form task-detail-chat-form" id="task-detail-chat-form" hidden>
+            <label class="visually-hidden" for="task-detail-chat-input">Message about this task</label>
+            <textarea id="task-detail-chat-input" rows="2" maxlength="4000" placeholder="Ask a follow-up question about this task..." required></textarea>
+            <button class="primary-button" id="task-detail-chat-send" type="submit">Send <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+      </div>
+
+      <footer class="task-detail-footer">
+        <p class="task-detail-status" id="task-detail-status" role="status" aria-live="polite"></p>
+        <div class="task-detail-actions">
+          <button class="primary-button" id="task-finish-task" type="button">Task Finished</button>
+          <button class="record-action record-delete" id="task-delete-task" type="button">Delete</button>
+          <button class="secondary-button" id="task-edit-task" type="button">Edit</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="js/fetch.js?v=4"></script>
+  <script src="js/ModalControls.js"></script>
+  <script src="js/task-ai-voice.js"></script>
+  <script src="js/task_test.js?v=4"></script>
+</body>
+</html>

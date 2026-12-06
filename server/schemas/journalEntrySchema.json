@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "response": {
+      "type": "string",
+      "description": "A warm, structured student reflection response containing empathetic acknowledgement, one key insight or pattern, and one practical next step or reflective question."
+    }
+  },
+  "required": ["response"]
+}

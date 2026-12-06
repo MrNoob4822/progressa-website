@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3f2">
+  <title>Journal | Progressa</title>
+  <link rel="stylesheet" href="css/General.css">
+  <style>
+    .journal-entry {
+      cursor: pointer;
+    }
+    .journal-ai-peek {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid var(--line, #e8e4e2);
+    }
+    .journal-ai-peek summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red-deep, #9c1d24);
+      cursor: pointer;
+      list-style: none;
+    }
+    .journal-ai-peek summary::-webkit-details-marker {
+      display: none;
+    }
+    .journal-ai-peek p {
+      margin: 8px 0 0;
+      padding: 10px 12px;
+      background: var(--surface-soft, #fbf9f8);
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .journal-ai-box:not(.journal-ai-peek) {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: var(--surface-soft, #fbf9f8);
+      border: 1px solid var(--line, #e8e4e2);
+      border-radius: 9px;
+      font-size: 13px;
+    }
+    .journal-ai-box strong {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted, #716b69);
+      margin-bottom: 4px;
+    }
+    .journal-ai-box p {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .ai-reflect-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted, #716b69);
+      margin: 0;
+      cursor: pointer;
+    }
+    .ai-reflect-toggle input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--red, #c62830);
+      cursor: pointer;
+    }
+    .journal-detail-full-content {
+      margin: 0;
+      max-width: 60ch;
+      white-space: pre-wrap;
+      line-height: 1.75;
+    }
+  </style>
+  <script src="js/theme-init.js"></script>
+  <script src="js/auth-guard.js" defer></script>
+</head>
+<body>
+  <main class="app-shell journal-app">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Progressa home">
+        <img src="assets/progressa-logo.png" alt="" aria-hidden="true">
+        <span>progressa<span class="brand-period">.</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a href="tasks.html">Tasks</a>
+        <a class="is-current" href="journal.html" aria-current="page">Journal</a>
+      </nav>
+      <span class="topbar-label">YOUR PERSONAL STUDY SPACE</span>
+      <button class="avatar" id="logout-button" type="button" aria-label="Open profile menu" title="Profile and account settings">P</button>
+    </header>
+
+    <div class="workspace-shell journal-workspace">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-create-wrap">
+          <button class="sidebar-create" id="sidebar-task-create-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sidebar-task-create-menu">
+            <span aria-hidden="true">+</span>
+            Create task
+          </button>
+          <div class="task-creation-menu" id="sidebar-task-create-menu" role="group" aria-label="Choose how to create a task" hidden>
+            <button type="button" data-create-mode="ai">Create with AI</button>
+            <button type="button" data-create-mode="manual">Own Creation</button>
+          </div>
+        </div>
+        <button class="sidebar-create" id="sidebar-create-entry" type="button">
+          <span aria-hidden="true">+</span>
+          Create entry
+        </button>
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <a class="filter-option" href="index.html">
+            <span class="filter-icon" aria-hidden="true">⌂</span>
+            <span>Home</span>
+          </a>
+          <a class="filter-option" href="tasks.html">
+            <span class="filter-icon all-icon" aria-hidden="true">▤</span>
+            <span>Tasks</span>
+          </a>
+          <a class="filter-option" href="calendar.html">
+            <span class="filter-icon planned-icon" aria-hidden="true">◷</span>
+            <span>Calendar</span>
+          </a>
+          <a class="filter-option is-current" href="journal.html" aria-current="page">
+            <span class="filter-icon journal-icon" aria-hidden="true">✎</span>
+            <span>Journal</span>
+          </a>
+          <a class="filter-option" href="pet.html">
+            <span class="filter-icon" aria-hidden="true">🔥</span>
+            <span>Streak Pet</span>
+          </a>
+          <a class="filter-option" href="ai.html">
+            <span class="filter-icon" aria-hidden="true">✦</span>
+            <span>Reviewer</span>
+          </a>
+          <a class="filter-option" href="stats.html">
+            <span class="filter-icon" aria-hidden="true">↗</span>
+            <span>Stats</span>
+          </a>
+          <a class="filter-option" href="settings.html">
+            <span class="filter-icon" aria-hidden="true">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="sidebar-note-mark" aria-hidden="true">✳</span>
+          <p>Small steps count.</p>
+          <span>Keep moving at your pace.</span>
+        </div>
+      </aside>
+
+      <section class="journal-content" aria-labelledby="journal-title">
+        <div class="journal-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE <span aria-hidden="true">/</span> JOURNAL</p>
+            <h1 id="journal-title">A moment to <span>reflect.</span></h1>
+            <p class="page-description">Make space for what happened, what you learned, and what comes next.</p>
+          </div>
+          <div class="journal-heading-actions">
+            <p class="journal-date-mark">November 2026</p>
+            <button class="primary-button journal-new-entry" id="open-journal-modal" type="button">
+              <span class="button-plus" aria-hidden="true">+</span>
+              New entry
+            </button>
+          </div>
+        </div>
+
+        <div class="journal-layout">
+          <section class="journal-feed" aria-labelledby="feed-title">
+            <div class="feed-heading">
+              <div>
+                <p class="section-kicker">YOUR NOTES, OVER TIME</p>
+                <h2 id="feed-title">Recent entries <span class="feed-count" id="entry-count">0</span></h2>
+              </div>
+            </div>
+            <p class="journal-status" id="journal-status" role="status" aria-live="polite"></p>
+            <div class="record-toolbar journal-toolbar" aria-label="Journal entry controls">
+              <label class="sort-control" for="journal-sort">
+                <span>Sort by</span>
+                <select id="journal-sort" name="journalSort">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="title">Title</option>
+                </select>
+              </label>
+              <div class="selection-controls">
+                <label class="select-all-control" for="select-all-entries">
+                  <input id="select-all-entries" type="checkbox" disabled>
+                  <span>Select all</span>
+                </label>
+                <span class="selection-count" aria-live="polite">0 selected</span>
+                <button class="record-action record-delete bulk-delete" type="button" disabled>Delete selected</button>
+              </div>
+            </div>
+            <div class="feed-list" id="journal-feed" aria-live="polite">
+              <div class="journal-empty" id="journal-empty">
+                <span class="empty-icon" aria-hidden="true">✎</span>
+                <strong>Your journal starts here.</strong>
+                <span>Write a few lines to make this space your own.</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <dialog class="task-dialog journal-entry-dialog" id="journal-dialog" aria-labelledby="entry-form-title">
+          <div class="composer-heading">
+            <div>
+              <p class="section-kicker">JOURNAL ENTRY</p>
+              <h2 id="entry-form-title">New entry</h2>
+            </div>
+            <button class="icon-button" id="close-journal-modal" type="button" aria-label="Close journal entry">×</button>
+          </div>
+          <form id="journal-form" method="post">
+            <div class="field journal-note-title-field">
+              <label class="visually-hidden" for="entry-title">Title (optional)</label>
+              <input class="journal-note-title-input" id="entry-title" name="title" type="text" maxlength="200" placeholder="Give this moment a title...">
+            </div>
+            <div class="field journal-note-body-field">
+              <label class="visually-hidden" for="entry-content">What’s on your mind?</label>
+              <textarea class="journal-note-body-input" id="entry-content" name="content" rows="8" maxlength="10000" placeholder="Start wherever you are. What's on your mind today?" required></textarea>
+              <div class="entry-meta">
+                <span id="content-error" class="field-error" aria-live="polite"></span>
+                <span class="character-count" id="character-count">0 / 10,000</span>
+              </div>
+            </div>
+            <div class="field-row journal-fields">
+              <div class="field">
+                <label for="entry-date">Date</label>
+                <div class="date-picker" data-date-picker>
+                  <input class="date-picker-input" id="entry-date" name="entryDate" type="text" placeholder="Choose a date" autocomplete="off" readonly required aria-haspopup="dialog" aria-expanded="false">
+                  <span class="date-picker-icon" aria-hidden="true">▦</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="entry-mood">Mood <span class="optional-label">OPTIONAL</span></label>
+                <select id="entry-mood" name="mood">
+                  <option value="">Choose a mood</option>
+                  <option value="Focused">Focused</option>
+                  <option value="Hopeful">Hopeful</option>
+                  <option value="Proud">Proud</option>
+                  <option value="Calm">Calm</option>
+                  <option value="Overwhelmed">Overwhelmed</option>
+                  <option value="Tired">Tired</option>
+                </select>
+              </div>
+            </div>
+            <div class="composer-footer">
+              <label class="ai-reflect-toggle">
+                <input id="entry-ai-toggle" type="checkbox" checked>
+                <span>✦ Get AI reflection</span>
+              </label>
+              <div class="composer-actions">
+                <button class="secondary-button" id="cancel-entry-edit" type="button" hidden>Cancel edit</button>
+                <button class="primary-button" id="save-entry-button" type="submit">Save entry <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <p class="journal-notice" id="journal-notice" role="status" aria-live="polite"></p>
+          </form>
+        </dialog>
+
+        <dialog class="task-dialog task-detail-dialog" id="journal-detail-dialog" aria-labelledby="journal-detail-title">
+          <div class="task-detail-shell">
+            <header class="task-detail-header">
+              <div>
+                <p class="eyebrow">YOUR JOURNAL</p>
+                <h2 id="journal-detail-title">Journal entry</h2>
+                <p class="task-detail-meta" id="journal-detail-meta"></p>
+              </div>
+              <button class="icon-button" id="close-journal-detail" type="button" aria-label="Close journal entry">×</button>
+            </header>
+
+            <div class="task-detail-content">
+              <section class="task-detail-section">
+                <h3>Entry</h3>
+                <p class="journal-detail-full-content" id="journal-detail-content"></p>
+              </section>
+              <section class="task-detail-section journal-ai-box" id="journal-detail-ai-box" hidden>
+                <strong>AI Reflection Coach</strong>
+                <p id="journal-detail-ai-text"></p>
+              </section>
+            </div>
+
+            <footer class="task-detail-footer">
+              <p class="task-detail-status" id="journal-detail-status" role="status" aria-live="polite"></p>
+              <div class="task-detail-actions">
+                <button class="primary-button" id="journal-detail-reflect" type="button">Reflect with AI</button>
+                <button class="secondary-button" id="journal-detail-edit" type="button">Edit</button>
+                <button class="record-action record-delete" id="journal-detail-delete" type="button">Delete</button>
+              </div>
+            </footer>
+          </div>
+        </dialog>
+      </section>
+    </div>
+  </main>
+
+  <template id="journal-entry-template">
+    <article class="journal-entry" data-entry-id="" tabindex="0">
+      <div class="entry-card-meta">
+        <div class="entry-card-meta-details">
+          <label class="record-selection">
+            <input class="record-checkbox" type="checkbox" name="selectedJournalEntryIds" value="">
+            <span class="visually-hidden">Select journal entry</span>
+          </label>
+          <time></time>
+          <span class="mood-tag"></span>
+        </div>
+        <div class="record-actions">
+          <button class="record-action" type="button" data-action="view">View</button>
+          <button class="record-action" type="button" data-action="reflect">Reflect with AI</button>
+          <button class="record-action" type="button" data-action="edit">Edit</button>
+          <button class="record-action record-delete" type="button" data-action="delete">Delete</button>
+        </div>
+      </div>
+      <h3></h3>
+      <p class="entry-card-content"></p>
+      <details class="journal-ai-box journal-ai-peek" hidden>
+        <summary>✦ AI Reflection ▾</summary>
+        <p class="journal-ai-text"></p>
+      </details>
+    </article>
+  </template>
+  <script src="js/fetch.js"></script>
+  <script src="js/task-ai-voice.js"></script>
+  <script src="js/ModalControls.js"></script>
+  <script src="js/date-picker.js"></script>
+  <script src="js/time-picker.js"></script>
+  <script src="js/task-quick-create.js"></script>
+  <script src="js/journal.js"></script>
+</body>
+</html>

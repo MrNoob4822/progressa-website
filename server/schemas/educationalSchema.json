@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "lessonSuggestion": {
+      "type": "string",
+      "description": "Suggested lesson plan indicating what to study first."
+    },
+    "topicSuggestion": {
+      "type": "string",
+      "description": "Suggested topic plan indicating what specific topic to prioritize."
+    },
+    "additionalRecommendation": {
+      "type": "string",
+      "description": "Additional recommendations such as exam or quiz preparation strategies."
+    }
+  },
+  "required": [
+    "lessonSuggestion",
+    "topicSuggestion",
+    "additionalRecommendation"
+  ]
+}

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <title>Settings | Progressa (Test Lab)</title>
+  <link rel="stylesheet" href="css/General.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/auth-guard.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index_test.html" aria-label="Progressa home">
+        <img src="assets/progressa-logo.png" alt="" aria-hidden="true">
+        <span>progressa<span class="brand-period">.</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a href="index_test.html">Home</a>
+        <a href="tasks_test.html">Tasks</a>
+        <a href="journal_test.html">Journal</a>
+      </nav>
+      <span class="topbar-label">YOUR PERSONAL STUDY SPACE <span style="background:#fef2f2;color:#c62830;padding:2px 8px;border-radius:12px;font-weight:600;font-size:11px;border:1px solid #fecaca;margin-left:8px;">🧪 TEST LAB</span></span>
+      <button class="avatar" id="logout-button" type="button" aria-label="Sign out" title="Sign out">P</button>
+    </header>
+
+    <div class="workspace-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="sidebar-create-wrap">
+          <button class="sidebar-create" id="sidebar-task-create-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sidebar-task-create-menu">
+            <span aria-hidden="true">+</span>
+            Create task
+          </button>
+          <div class="task-creation-menu" id="sidebar-task-create-menu" role="group" aria-label="Choose how to create a task" hidden>
+            <button type="button" data-create-mode="ai">Create with AI</button>
+            <button type="button" data-create-mode="manual">Own Creation</button>
+          </div>
+        </div>
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <a class="filter-option" href="index_test.html"><span class="filter-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+          <a class="filter-option" href="tasks_test.html"><span class="filter-icon all-icon" aria-hidden="true">▤</span><span>Tasks</span></a>
+          <a class="filter-option" href="calendar_test.html"><span class="filter-icon planned-icon" aria-hidden="true">◷</span><span>Calendar</span></a>
+          <a class="filter-option" href="journal_test.html"><span class="filter-icon journal-icon" aria-hidden="true">✎</span><span>Journal</span></a>
+          <a class="filter-option" href="pet_test.html"><span class="filter-icon" aria-hidden="true">🔥</span><span>Streak Pet</span></a>
+          <a class="filter-option" href="ai_test.html"><span class="filter-icon" aria-hidden="true">✦</span><span>AI Coach</span></a>
+          <a class="filter-option" href="stats_test.html"><span class="filter-icon" aria-hidden="true">↗</span><span>Stats</span></a>
+          <a class="filter-option is-current" href="settings_test.html" aria-current="page"><span class="filter-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="sidebar-note-mark" aria-hidden="true">✳</span>
+          <p>Small steps count.</p>
+          <span>Keep moving at your pace.</span>
+        </div>
+      </aside>
+
+      <section class="page-content settings-page" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE <span aria-hidden="true">/</span> SETTINGS</p>
+            <h1 id="page-title">Make Progressa <span>yours.</span></h1>
+            <p class="page-description">Manage your preferences, profile, and account security.</p>
+          </div>
+        </div>
+
+        <section class="settings-section" aria-labelledby="preferences-title">
+          <div class="settings-section-heading">
+            <span class="section-kicker">PREFERENCES</span>
+            <h2 id="preferences-title">Your experience</h2>
+          </div>
+          <form id="preferences-form" class="settings-grid">
+            <label class="field">
+              <span>Theme</span>
+              <select id="theme-choice" name="theme">
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Language / Wika</span>
+              <select id="language-choice" name="language">
+                <option value="en">English</option>
+                <option value="fil">Filipino</option>
+              </select>
+            </label>
+            <div class="settings-actions">
+              <button class="primary-button" type="submit">Save preferences</button>
+              <p class="settings-feedback" id="preferences-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-section" aria-labelledby="profile-title">
+          <div class="settings-section-heading">
+            <span class="section-kicker">ACCOUNT</span>
+            <h2 id="profile-title">Profile details</h2>
+          </div>
+          <form id="profile-form" class="settings-grid">
+            <label class="field">
+              <span>Username</span>
+              <input id="profile-name" name="displayName" type="text" maxlength="100" required>
+            </label>
+            <div class="settings-actions">
+              <button class="primary-button" type="submit">Save profile</button>
+              <p class="settings-feedback" id="profile-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="profile-account-info">
+            <span>Account email</span>
+            <strong id="profile-email"></strong>
+            <small>Your sign-in email cannot be changed here.</small>
+          </div>
+
+          <div class="avatar-settings">
+            <div class="avatar-preview-frame">
+              <div class="avatar-preview" id="avatar-preview" aria-label="Profile image preview">P</div>
+            </div>
+            <div class="avatar-settings-controls">
+              <div>
+                <h3>Profile photo</h3>
+                <p>Personalize your account with a clear photo.</p>
+              </div>
+              <input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <div class="avatar-actions">
+                <button class="primary-button" id="choose-avatar" type="button">Upload photo</button>
+                <button class="secondary-button" id="remove-avatar" type="button" hidden>Remove photo</button>
+              </div>
+              <small>JPG, PNG, or WebP · up to 5 MB. Images are cropped and resized before saving.</small>
+              <p class="settings-feedback" id="avatar-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="notifications-title">
+          <div class="settings-section-heading">
+            <span class="section-kicker">REMINDERS</span>
+            <h2 id="notifications-title">Stay on top of tasks</h2>
+            <p class="page-description">Get task reminders at their set time (date-only deadlines use 8:00 AM local) and a daily summary of today’s tasks at 8:00 AM in your timezone. Push notifications can arrive even when Progressa is closed.</p>
+          </div>
+          <div class="settings-actions">
+            <button class="secondary-button" id="toggle-notifications" type="button">Enable notifications</button>
+            <button class="secondary-button" id="test-notification" type="button" hidden>Send test notification</button>
+            <p class="settings-feedback" id="notifications-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="password-title">
+          <div class="settings-section-heading">
+            <span class="section-kicker">SECURITY</span>
+            <h2 id="password-title">Reset password</h2>
+            <p class="page-description">We’ll send a verification code to your signed-in email. You don’t need to enter it again.</p>
+          </div>
+          <form id="password-reset-form" class="settings-grid">
+            <p class="account-email-note">Code will be sent to <strong id="reset-email"></strong>.</p>
+            <div class="settings-actions">
+              <button class="secondary-button" id="request-reset-code" type="button">Send verification code</button>
+            </div>
+            <div class="field" id="reset-code-field" hidden>
+              <label for="reset-code">Verification code</label>
+              <input id="reset-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+            </div>
+            <div class="field" id="new-password-field" hidden>
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" minlength="6" maxlength="128" autocomplete="new-password" required>
+            </div>
+            <div class="settings-actions" id="reset-password-action" hidden>
+              <button class="primary-button" type="submit">Verify code and reset password</button>
+            </div>
+            <p class="settings-feedback" id="password-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="settings-section data-reset-zone" aria-labelledby="reset-data-title">
+          <div class="settings-section-heading">
+            <span class="section-kicker">RESET YOUR PROGRESS</span>
+            <h2 id="reset-data-title">Delete personal data</h2>
+            <p class="page-description">This removes your tasks, journals, AI conversations, and streak progress. Your account, sign-in details, preferences, username, and profile photo stay.</p>
+          </div>
+          <form id="reset-data-form" class="settings-grid">
+            <label class="settings-confirm">
+              <input id="reset-data-confirm" type="checkbox">
+              <span>I understand that my personal progress data will be permanently deleted.</span>
+            </label>
+            <label class="field">
+              <span>Type RESET to confirm</span>
+              <input id="reset-data-word" type="text" autocomplete="off" spellcheck="false" required>
+            </label>
+            <div class="settings-actions">
+              <button class="danger-button" id="reset-data-button" type="submit" disabled>Delete personal data</button>
+              <p class="settings-feedback" id="reset-data-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-section danger-zone" aria-labelledby="delete-account-title">
+          <div class="settings-section-heading">
+            <span class="section-kicker">PERMANENT ACTION</span>
+            <h2 id="delete-account-title">Delete account</h2>
+            <p class="page-description">This permanently deletes your Progressa account and all associated data. This cannot be undone.</p>
+          </div>
+          <form id="delete-account-form" class="settings-grid">
+            <label class="field">
+              <span>Type DELETE ACCOUNT to confirm</span>
+              <input id="delete-account-word" type="text" autocomplete="off" spellcheck="false" required>
+            </label>
+            <label class="settings-confirm">
+              <input id="delete-account-confirm" type="checkbox" required>
+              <span>I understand this will permanently delete my account and all associated data.</span>
+            </label>
+            <div class="settings-actions">
+              <button class="danger-button" id="delete-account-button" type="submit" disabled>Delete account permanently</button>
+              <p class="settings-feedback" id="delete-account-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-section" aria-labelledby="session-title">
+          <div class="settings-section-heading">
+            <span class="section-kicker">SESSION</span>
+            <h2 id="session-title">Logout or switch account</h2>
+            <p class="page-description">Signing out will let you sign in with another Progressa account.</p>
+          </div>
+          <button class="secondary-button" id="switch-account" type="button">Log out / switch account</button>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script src="js/fetch.js"></script>
+  <script src="js/task-ai-voice.js"></script>
+  <script src="js/task-quick-create.js"></script>
+  <script src="js/settings_test.js"></script>
+</body>
+</html>

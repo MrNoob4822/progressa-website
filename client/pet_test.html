@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <title>Streak Pet | Progressa (Test Lab)</title>
+  <link rel="stylesheet" href="css/General.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/auth-guard.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index_test.html" aria-label="Progressa home">
+        <img src="assets/progressa-logo.png" alt="" aria-hidden="true">
+        <span>progressa<span class="brand-period">.</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a href="index_test.html">Home</a>
+        <a href="tasks_test.html">Tasks</a>
+        <a href="calendar_test.html">Calendar</a>
+        <a href="journal_test.html">Journal</a>
+        <a class="is-current" href="pet_test.html" aria-current="page">Pet</a>
+        <a href="stats_test.html">Stats</a>
+      </nav>
+      <span class="topbar-label">YOUR PERSONAL STUDY SPACE <span style="background:#fef2f2;color:#c62830;padding:2px 8px;border-radius:12px;font-weight:600;font-size:11px;border:1px solid #fecaca;margin-left:8px;">🧪 TEST LAB</span></span>
+      <button class="avatar" id="logout-button" type="button" aria-label="Sign out" title="Sign out">P</button>
+    </header>
+
+    <div class="workspace-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-create-wrap">
+          <button class="sidebar-create" id="sidebar-task-create-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sidebar-task-create-menu">
+            <span aria-hidden="true">+</span>
+            Create task
+          </button>
+          <div class="task-creation-menu" id="sidebar-task-create-menu" role="group" aria-label="Choose how to create a task" hidden>
+            <button type="button" data-create-mode="ai">Create with AI</button>
+            <button type="button" data-create-mode="manual">Own Creation</button>
+          </div>
+        </div>
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <a class="filter-option" href="index_test.html"><span class="filter-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+          <a class="filter-option" href="tasks_test.html"><span class="filter-icon all-icon" aria-hidden="true">▤</span><span>Tasks</span></a>
+          <a class="filter-option" href="calendar_test.html"><span class="filter-icon planned-icon" aria-hidden="true">◷</span><span>Calendar</span></a>
+          <a class="filter-option" href="journal_test.html"><span class="filter-icon journal-icon" aria-hidden="true">✎</span><span>Journal</span></a>
+          <a class="filter-option is-current" href="pet_test.html" aria-current="page"><span class="filter-icon" aria-hidden="true">🔥</span><span>Streak Pet</span></a>
+          <a class="filter-option" href="ai_test.html"><span class="filter-icon" aria-hidden="true">✦</span><span>AI Coach</span></a>
+          <a class="filter-option" href="stats_test.html"><span class="filter-icon" aria-hidden="true">↗</span><span>Stats</span></a>
+          <a class="filter-option" href="settings_test.html"><span class="filter-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="sidebar-note-mark" aria-hidden="true">✳</span>
+          <p>Small steps count.</p>
+          <span>Keep moving at your pace.</span>
+        </div>
+      </aside>
+
+      <section class="page-content pet-content" aria-labelledby="pet-page-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE <span aria-hidden="true">/</span> STREAK PET</p>
+            <h1 id="pet-page-title">Grow a little <span>every day.</span></h1>
+            <p class="page-description">Complete tasks or write in your journal to build your streak.</p>
+          </div>
+        </div>
+
+        <div class="pet-layout">
+          <section class="pet-main-card">
+            <div id="streak-pet-card-mount" aria-label="Your streak pet"></div>
+            <div class="pet-main-copy">
+              <p class="section-kicker">YOUR COMPANION</p>
+              <h2 id="pet-name">Eggy</h2>
+              <div class="pet-day-count"><strong id="pet-current-streak">0</strong><span>day streak 🔥</span></div>
+              <p id="pet-stage-label">Stage 1 of 5 · Mystery Egg</p>
+              <p class="settings-feedback" id="pet-load-status" role="status" aria-live="polite"></p>
+              <p class="pet-xp"><strong id="pet-xp">0</strong> XP</p>
+            </div>
+          </section>
+
+          <aside class="pet-details-card">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">MAKE IT YOURS</p>
+                <h2>Pet name</h2>
+              </div>
+            </div>
+            <form id="rename-pet-form" class="rename-pet-form">
+              <label for="rename-pet-input">Name</label>
+              <div>
+                <input id="rename-pet-input" type="text" maxlength="80" placeholder="Eggy">
+                <button class="primary-button" type="submit">Save</button>
+              </div>
+            </form>
+
+            <div class="milestone-section">
+              <p class="section-kicker">MILESTONES</p>
+              <div class="milestone-list" id="milestone-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/fetch.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/task-ai-voice.js"></script>
+  <script src="js/task-quick-create.js"></script>
+  <script src="js/streakPet.js"></script>
+  <script src="js/pet_test.js"></script>
+</body>
+</html>

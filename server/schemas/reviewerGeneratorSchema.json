@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "A high-level summary condensing the student's lesson notes or slides"
+    },
+    "importantPoints": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Bullet points highlighting high-yield exam topics and definitions"
+    },
+    "practiceQuiz": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "correctAnswer": { "type": "string" },
+          "explanation": { "type": "string" }
+        },
+        "required": ["question", "options", "correctAnswer", "explanation"]
+      },
+      "description": "Multiple choice questions generated from the material"
+    }
+  },
+  "required": ["summary", "importantPoints", "practiceQuiz"]
+}

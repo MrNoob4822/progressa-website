@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <title>Sign in | Progressa</title>
+  <link rel="stylesheet" href="css/General.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-brand-panel" aria-label="Progressa">
+      <a class="auth-brand" href="login.html" aria-label="Progressa">
+        <img src="assets/progressa-logo.png" alt="">
+        <span>progressa<span>.</span></span>
+      </a>
+      <div class="auth-brand-message">
+        <p>YOUR PERSONAL STUDY SPACE</p>
+        <h1>Small steps.<br>Big momentum.</h1>
+        <span>Build your rhythm, celebrate every win, and keep moving forward.</span>
+      </div>
+      <span class="auth-decoration auth-decoration-one" aria-hidden="true"></span>
+      <span class="auth-decoration auth-decoration-two" aria-hidden="true"></span>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <div class="auth-mode-switch" role="tablist" aria-label="Account options">
+        <button class="is-selected" id="show-login" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button id="show-signup" type="button" role="tab" aria-selected="false">Sign up</button>
+      </div>
+
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="auth-description" id="auth-description">Sign in to pick up where you left off.</p>
+      <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+
+      <form class="auth-form" id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="auth-submit" type="submit">Sign in</button>
+        <button class="auth-secondary" id="use-login-code" type="button">
+          <svg class="gmail-icon" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M7 37V13c0-2.2 2.5-3.4 4.3-2L24 21l12.7-10c1.8-1.4 4.3-.2 4.3 2v24" fill="none" stroke="#EA4335" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+            <path d="M7 14v23" fill="none" stroke="#4285F4" stroke-linecap="round" stroke-width="5"/>
+            <path d="M41 14v23" fill="none" stroke="#34A853" stroke-linecap="round" stroke-width="5"/>
+            <path d="M9 37h30" fill="none" stroke="#FBBC04" stroke-linecap="round" stroke-width="5"/>
+          </svg>
+          <span>Sign in with an email code</span>
+        </button>
+      </form>
+
+      <form class="auth-form" id="signup-form" hidden>
+        <div class="field">
+          <label for="signup-name">Your name</label>
+          <input id="signup-name" name="displayName" type="text" maxlength="100" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="signup-password">Password</label>
+          <input id="signup-password" name="password" type="password" minlength="6" maxlength="128" autocomplete="new-password" required>
+          <span class="auth-hint">Use at least 6 characters.</span>
+        </div>
+        <button class="auth-submit" type="submit">Continue with email</button>
+        <p class="auth-footnote">We’ll email you a verification code before creating your account.</p>
+      </form>
+
+      <form class="auth-form" id="signup-code-form" hidden>
+        <p class="auth-code-note">Enter the 6-digit code sent to <strong id="signup-code-email"></strong>.</p>
+        <div class="field">
+          <label for="signup-code">Verification code</label>
+          <input id="signup-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        </div>
+        <button class="auth-submit" type="submit">Verify and create account</button>
+        <button class="auth-secondary" id="resend-signup-code" type="button">Send a new code</button>
+        <button class="auth-back" id="back-to-signup" type="button">Change email or details</button>
+      </form>
+
+      <form class="auth-form" id="login-code-form" hidden>
+        <div class="field">
+          <label for="code-login-email">Email</label>
+          <input id="code-login-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <button class="auth-submit" id="request-login-code" type="button">Email me a sign-in code</button>
+        <div class="field" id="login-code-field" hidden>
+          <label for="login-code">Verification code</label>
+          <input id="login-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6">
+        </div>
+        <button class="auth-submit" id="verify-login-code" type="button" hidden>Verify and sign in</button>
+        <button class="auth-secondary" id="resend-login-code" type="button" hidden>Send a new code</button>
+        <button class="auth-back" id="back-to-login" type="button">Back to password sign in</button>
+      </form>
+    </section>
+  </main>
+  <script src="js/fetch.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

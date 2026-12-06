@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f5">
+  <title>Stats | Progressa</title>
+  <link rel="stylesheet" href="css/General.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/auth-guard.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Progressa home">
+        <img src="assets/progressa-logo.png" alt="" aria-hidden="true">
+        <span>progressa<span class="brand-period">.</span></span>
+      </a>
+      <nav class="topbar-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="tasks.html">Tasks</a>
+        <a href="calendar.html">Calendar</a>
+        <a href="journal.html">Journal</a>
+        <a href="pet.html">Pet</a>
+        <a class="is-current" href="stats.html" aria-current="page">Stats</a>
+      </nav>
+      <span class="topbar-label">YOUR PERSONAL STUDY SPACE</span>
+      <button class="avatar" id="logout-button" type="button" aria-label="Open profile menu" title="Profile and account settings">P</button>
+    </header>
+
+    <div class="workspace-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="sidebar-create-wrap">
+          <button class="sidebar-create" id="sidebar-task-create-toggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sidebar-task-create-menu">
+            <span aria-hidden="true">+</span>
+            Create task
+          </button>
+          <div class="task-creation-menu" id="sidebar-task-create-menu" role="group" aria-label="Choose how to create a task" hidden>
+            <button type="button" data-create-mode="ai">Create with AI</button>
+            <button type="button" data-create-mode="manual">Own Creation</button>
+          </div>
+        </div>
+        <p class="sidebar-label">YOUR WORKSPACE</p>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <a class="filter-option" href="index.html"><span class="filter-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+          <a class="filter-option" href="tasks.html"><span class="filter-icon all-icon" aria-hidden="true">▤</span><span>Tasks</span></a>
+          <a class="filter-option" href="calendar.html"><span class="filter-icon planned-icon" aria-hidden="true">◷</span><span>Calendar</span></a>
+          <a class="filter-option" href="journal.html"><span class="filter-icon journal-icon" aria-hidden="true">✎</span><span>Journal</span></a>
+          <a class="filter-option" href="pet.html"><span class="filter-icon" aria-hidden="true">🔥</span><span>Streak Pet</span></a>
+          <a class="filter-option" href="ai.html"><span class="filter-icon" aria-hidden="true">✦</span><span>Reviewer</span></a>
+          <a class="filter-option is-current" href="stats.html" aria-current="page"><span class="filter-icon" aria-hidden="true">↗</span><span>Stats</span></a>
+          <a class="filter-option" href="settings.html"><span class="filter-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="sidebar-note-mark" aria-hidden="true">✳</span>
+          <p>Small steps count.</p>
+          <span>Keep moving at your pace.</span>
+        </div>
+      </aside>
+
+      <section class="page-content stats-content" aria-labelledby="stats-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR WORKSPACE <span aria-hidden="true">/</span> STATS</p>
+            <h1 id="stats-title">Progress you can <span>see.</span></h1>
+            <p class="page-description">See your activity trends, weekly accomplishments, and category balance.</p>
+          </div>
+          <button class="primary-button" id="refresh-stats" type="button">Refresh</button>
+        </div>
+
+        <p class="stats-error" id="stats-error" role="alert" hidden></p>
+
+        <div class="stats-grid">
+          <section class="stats-overview-card" aria-labelledby="completion-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">ALL TASKS</p>
+                <h2 id="completion-title">Completion</h2>
+              </div>
+            </div>
+            <div class="completion-ring" aria-label="Task completion percentage">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="completion-ring-bg" cx="80" cy="80" r="66"></circle>
+                <circle class="completion-ring-progress" id="completion-ring" cx="80" cy="80" r="66"></circle>
+              </svg>
+              <div>
+                <strong id="completion-percent">0%</strong>
+                <span>complete</span>
+              </div>
+            </div>
+            <div class="completion-counts">
+              <span><strong id="completed-count">0</strong> completed</span>
+              <span><strong id="total-count">0</strong> total</span>
+            </div>
+          </section>
+
+          <section class="stats-summary-card" aria-label="Progress summary">
+            <div class="summary-stat">
+              <span class="summary-stat-icon">🔥</span>
+              <div><strong id="stats-streak">0</strong><span>day streak</span></div>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat-icon">⚡</span>
+              <div><strong id="stats-xp">0</strong><span>total XP</span></div>
+            </div>
+            <div class="summary-stat">
+              <span class="summary-stat-icon">✓</span>
+              <div><strong id="stats-pending">0</strong><span>pending tasks</span></div>
+            </div>
+          </section>
+
+          <section class="progress-chart-card" aria-labelledby="progress-chart-title">
+            <div class="section-heading progress-chart-heading">
+              <div>
+                <p class="section-kicker">YOUR ACTIVITY</p>
+                <h2 id="progress-chart-title">Progress over time</h2>
+                <p class="stats-chart-caption">Compare completed tasks and progressive-goal updates. Weeks start Monday.</p>
+              </div>
+              <div class="stats-chart-ranges" role="group" aria-label="Activity chart range">
+                <button class="is-active" type="button" data-stats-range="days" aria-pressed="true">7 days</button>
+                <button type="button" data-stats-range="weeks" aria-pressed="false">4 weeks</button>
+              </div>
+            </div>
+            <svg class="progress-chart" id="progress-chart" viewBox="0 0 800 250" role="img" aria-label="Activity over the last 7 days"></svg>
+            <div class="stats-chart-legend" aria-hidden="true">
+              <span><i class="stats-legend-dot completed-series"></i>Tasks completed</span>
+              <span><i class="stats-legend-dot goal-series"></i>Goal updates</span>
+            </div>
+            <p class="stats-chart-summary" id="progress-chart-summary" aria-live="polite"></p>
+            <div class="stats-insights" aria-label="Progress insights">
+              <article>
+                <span>This week</span>
+                <strong id="week-completed">0</strong>
+                <small>tasks completed</small>
+              </article>
+              <article>
+                <span>This week</span>
+                <strong id="week-goal-updates">0</strong>
+                <small>goal updates</small>
+              </article>
+              <article>
+                <span>Most active day</span>
+                <strong id="best-activity-day">—</strong>
+                <small id="best-activity-day-count">last 12 full weeks</small>
+              </article>
+              <article>
+                <span>Best week</span>
+                <strong id="best-activity-week">—</strong>
+                <small id="best-activity-week-count">tasks + goal updates · 12 full weeks</small>
+              </article>
+            </div>
+          </section>
+
+          <section class="category-card" aria-labelledby="category-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">YOUR WORKLOAD</p>
+                <h2 id="category-title">By category</h2>
+              </div>
+            </div>
+            <div class="category-bars" id="category-bars">
+              <p class="stats-empty">No tasks recorded yet.</p>
+            </div>
+          </section>
+
+          <section class="activity-card" aria-labelledby="activity-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">RECENT RESULTS</p>
+                <h2 id="activity-title">Accomplishments</h2>
+              </div>
+            </div>
+            <ul class="accomplishment-list" id="accomplishment-list">
+              <li class="stats-empty">Completed tasks will appear here.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/fetch.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/task-ai-voice.js"></script>
+  <script src="js/date-picker.js"></script>
+  <script src="js/time-picker.js"></script>
+  <script src="js/task-quick-create.js"></script>
+  <script src="js/stats.js"></script>
+</body>
+</html>

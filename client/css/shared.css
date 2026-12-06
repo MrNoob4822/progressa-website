@@ -1,0 +1,246 @@
+:root {
+  --page: #f7f6f5;
+  --surface: #ffffff;
+  --surface-soft: #fbf9f8;
+  --line: #e8e4e2;
+  --ink: #242121;
+  --muted: #716b69;
+  --red: #c62830;
+  --red-deep: #a71f27;
+  --red-tint: #f9eded;
+
+  --bg-color: var(--page);
+  --card-bg: var(--surface);
+  --sky-light: var(--red-tint);
+  --border-color: var(--line);
+  --primary-blue: var(--red);
+  --primary-dark: var(--red-deep);
+  --text-main: var(--ink);
+  --text-muted: var(--muted);
+  --green: #10b981;
+  --amber: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  padding-bottom: 85px;
+}
+
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+#loading-bar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--red);
+  z-index: 999;
+}
+
+/* Header & Badges */
+.top-header {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.top-header h1 {
+  font-size: 1.2rem;
+  color: var(--red-deep);
+}
+
+.top-header p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: var(--red-tint);
+  color: var(--red-deep);
+  border: 1px solid #e8caca;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: bold;
+}
+
+.badge.streak {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.badge.done {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+
+.btn-logout {
+  background: var(--surface-soft);
+  color: var(--red-deep);
+  border: 1px solid #e8caca;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-logout:hover {
+  background: var(--red);
+  color: #ffffff;
+  border-color: var(--red);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  background: var(--card-bg);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 6px;
+  overflow-x: auto;
+  z-index: 100;
+}
+
+.bottom-nav a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.bottom-nav a:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.bottom-nav a.active {
+  background: var(--red-tint);
+  color: var(--red-deep);
+}
+
+/* Global Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(36, 33, 33, 0.5);
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 500;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--card-bg);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  border: 1px solid var(--border-color);
+}
+
+.modal-box h3 {
+  margin-bottom: 10px;
+  color: var(--text-main);
+}
+
+.modal-box p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--red-deep);
+}
+
+.btn-secondary {
+  background: var(--surface-soft);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--red-tint);
+  color: var(--red-deep);
+}
